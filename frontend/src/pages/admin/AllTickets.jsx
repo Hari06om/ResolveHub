@@ -5,14 +5,15 @@ export default function AllTickets() {
   return (
     <TicketListPage
       title="All tickets"
-      description="Search, filter and assign every ticket in the service desk."
-      columns={['reference', 'subject', 'priority', 'status', 'sla', 'requester', 'assignee', 'created', 'actions']}
+      description="Search, filter and assign every ticket in the service desk. The agent count in brackets is their active workload."
+      columns={['reference', 'subject', 'priority', 'status', 'sla', 'requester', 'actions']}
       filters={['status', 'priority', 'category', 'assignee', 'sla', 'sort']}
+      actionsLabel="Assigned agent"
       renderActions={(ticket) =>
-        ['Resolved', 'Closed'].includes(ticket.status) ? null : (
-          <div className="w-56">
-            <AssignControl ticket={ticket} compact />
-          </div>
+        ['Resolved', 'Closed'].includes(ticket.status) ? (
+          <span className="text-sm whitespace-nowrap text-slate-500">{ticket.assignedTo?.name ?? '—'}</span>
+        ) : (
+          <AssignControl ticket={ticket} compact />
         )
       }
     />

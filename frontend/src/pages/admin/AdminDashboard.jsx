@@ -86,7 +86,7 @@ export default function AdminDashboard() {
         </Card>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+      <div className="mt-6 grid gap-6 2xl:grid-cols-2">
         <Card className="overflow-hidden">
           <CardHeader
             title="Agent workload"

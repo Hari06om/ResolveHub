@@ -30,14 +30,14 @@ export default function TicketFilters({ params, setParam, reset, activeFilters, 
   }, [debounced, search, params.search, setParam]);
 
   return (
-    <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center">
-      <div className="flex-1 lg:max-w-xs">
+    <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:flex-wrap lg:items-center">
+      <div className="w-full shrink-0 lg:w-72">
         <label htmlFor="ticket-search" className="sr-only">
           Search this list
         </label>
         <Input id="ticket-search" type="search" icon={Search} placeholder="Search ID, subject or description" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:flex-1">
         {show.includes('status') && (
           <Select aria-label="Filter by status" size="sm" className="sm:w-40" placeholder="All statuses" options={statuses} value={params.status} onChange={(e) => setParam('status', e.target.value)} />
         )}

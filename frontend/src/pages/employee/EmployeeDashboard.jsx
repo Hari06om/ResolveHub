@@ -48,7 +48,7 @@ Create ticket
             <StatCard label="Resolved" value={counts?.resolved} icon={CircleCheck} tone="success" helper="Resolved or closed" loading={isLoading} to="/employee/tickets?status=Resolved" />
           </div>
 
-          <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="mt-6 grid gap-6 2xl:grid-cols-[minmax(0,1fr)_320px]">
             <Card className="overflow-hidden">
               <CardHeader
                 title="Recent tickets"

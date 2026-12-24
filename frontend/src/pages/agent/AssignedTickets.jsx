@@ -16,7 +16,7 @@ export default function AssignedTickets() {
           <>
             <QuickStatusSelect ticket={ticket} />
             <LinkButton to={`/tickets/${ticket._id}#reply`} size="xs" variant="secondary" icon={MessageSquareReply} aria-label={`Reply to ${ticket.reference}`}>
-              <span className="hidden xl:inline">Reply</span>
+              <span className="hidden 2xl:inline">Reply</span>
             </LinkButton>
           </>
         )

@@ -109,7 +109,7 @@ export default function SlaMonitor() {
                 <tr>
                   <th className="px-5 py-2.5">Ticket</th>
                   <th className="px-4 py-2.5">Priority</th>
-                  <th className="px-4 py-2.5">Status</th>
+                  <th className="hidden px-4 py-2.5 2xl:table-cell">Status</th>
                   <th className="px-4 py-2.5">Agent</th>
                   <th className="px-4 py-2.5">Response deadline</th>
                   <th className="px-5 py-2.5">Resolution deadline</th>
@@ -125,7 +125,7 @@ export default function SlaMonitor() {
                     <td className="px-4 py-3">
                       <PriorityBadge priority={t.priority} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="hidden px-4 py-3 2xl:table-cell">
                       <StatusBadge status={t.status} />
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap text-slate-600">{t.assignedTo?.name ?? <span className="text-slate-400 italic">Unassigned</span>}</td>

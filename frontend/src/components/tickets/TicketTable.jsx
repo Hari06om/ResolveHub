@@ -32,6 +32,15 @@ const HEADERS = {
   actions: <span className="sr-only">Actions</span>,
 };
 
+/** Lower-priority columns hide on smaller desktops so actions never get clipped. */
+const RESPONSIVE = {
+  category: 'hidden xl:table-cell',
+  requester: 'hidden 2xl:table-cell',
+  created: 'hidden xl:table-cell',
+  updated: 'hidden 2xl:table-cell',
+  assignee: 'hidden lg:table-cell',
+};
+
 function PersonCell({ person, emptyLabel = 'Unassigned' }) {
   if (!person) return <span className="text-sm text-slate-400 italic">{emptyLabel}</span>;
   return (
@@ -42,7 +51,7 @@ function PersonCell({ person, emptyLabel = 'Unassigned' }) {
   );
 }
 
-function Cell({ column, ticket, renderActions }) {
+function Cell({ column, ticket, renderActions, columns }) {
   switch (column) {
     case 'reference':
       return (
@@ -52,12 +61,16 @@ function Cell({ column, ticket, renderActions }) {
       );
     case 'subject':
       return (
-        <div className="min-w-0 max-w-md">
+        <div className="max-w-[15rem] min-w-0 2xl:max-w-sm">
           <p className="flex items-center gap-1.5 truncate text-sm font-medium text-navy">
             <span className="truncate">{ticket.title}</span>
             {ticket.attachments?.length > 0 && <Paperclip className="size-3.5 shrink-0 text-slate-400" aria-label="Has attachment" />}
           </p>
-          <p className="truncate text-xs text-slate-500">{ticket.category?.name}</p>
+          <p className="truncate text-xs text-slate-500">
+            {ticket.category?.name}
+            {/* Requester moves here when its own column is hidden. */}
+            {columns.includes('requester') && ticket.createdBy && <span className="2xl:hidden"> · {ticket.createdBy.name}</span>}
+          </p>
         </div>
       );
     case 'category':
@@ -119,6 +132,7 @@ export default function TicketTable({
   sort,
   onSortChange,
   renderActions,
+  actionsLabel,
   emptyState,
   footer,
 }) {
@@ -144,10 +158,11 @@ export default function TicketTable({
                   className={clsx(
                     'px-4 py-2.5 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase first:pl-5 last:pr-5',
                     column === 'actions' && 'text-right',
+                    RESPONSIVE[column],
                   )}
                   aria-sort={SORTABLE[column]?.includes(sort) ? (sort === 'oldest' ? 'ascending' : 'descending') : undefined}
                 >
-                  <SortHeader column={column} sort={sort} onSortChange={onSortChange} />
+                  {column === 'actions' && actionsLabel ? actionsLabel : <SortHeader column={column} sort={sort} onSortChange={onSortChange} />}
                 </th>
               ))}
             </tr>
@@ -160,8 +175,8 @@ export default function TicketTable({
                 className="cursor-pointer transition-colors hover:bg-slate-50/80"
               >
                 {columns.map((column) => (
-                  <td key={column} className="px-4 py-3 align-middle first:pl-5 last:pr-5">
-                    <Cell column={column} ticket={ticket} renderActions={renderActions} />
+                  <td key={column} className={clsx('px-4 py-3 align-middle first:pl-5 last:pr-5', RESPONSIVE[column])}>
+                    <Cell column={column} ticket={ticket} renderActions={renderActions} columns={columns} />
                   </td>
                 ))}
               </tr>

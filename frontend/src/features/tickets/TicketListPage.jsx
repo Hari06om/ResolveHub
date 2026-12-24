@@ -18,6 +18,7 @@ export default function TicketListPage({
   filters,
   statuses,
   renderActions,
+  actionsLabel,
   emptyState,
   defaultSort,
 }) {
@@ -49,6 +50,7 @@ export default function TicketListPage({
           sort={params.sort}
           onSortChange={(sort) => setParam('sort', sort)}
           renderActions={renderActions}
+          actionsLabel={actionsLabel}
           emptyState={activeFilters ? undefined : emptyState}
         />
         <Pagination pagination={data?.pagination} onPageChange={(page) => setParam('page', String(page))} />

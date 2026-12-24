@@ -35,6 +35,35 @@ export default function AssignControl({ ticket, compact = false }) {
     else run(payload);
   };
 
+  if (compact) {
+    return (
+      <>
+        <Select
+          aria-label={`Assigned agent for ${ticket.reference}`}
+          size="sm"
+          className="w-40"
+          value={currentId ?? ''}
+          disabled={assign.isPending || isLoading}
+          onChange={(e) => e.target.value && request({ agentId: e.target.value })}
+          options={[
+            { value: '', label: 'Unassigned', disabled: Boolean(currentId) },
+            ...agents.map((a) => ({ value: a._id, label: `${a.name} (${a.activeTickets})` })),
+          ]}
+        />
+        <ConfirmDialog
+          open={Boolean(confirm)}
+          onClose={() => setConfirm(null)}
+          onConfirm={() => run(confirm)}
+          loading={assign.isPending}
+          tone="primary"
+          title="Reassign ticket?"
+          confirmLabel="Reassign"
+          message={`${ticket.reference} is currently assigned to ${ticket.assignedTo?.name}. The new agent and the requester will be notified.`}
+        />
+      </>
+    );
+  }
+
   return (
     <div className="space-y-2">
       <div className="flex gap-2">
@@ -50,14 +79,12 @@ export default function AssignControl({ ticket, compact = false }) {
             .map((a) => ({ value: a._id, label: `${a.name} · ${a.activeTickets} active${a.isAvailable ? '' : ' (away)'}` }))}
         />
         <Button size="sm" icon={UserCheck} disabled={!agentId} loading={assign.isPending && !!agentId} onClick={() => request({ agentId })}>
-          {compact ? '' : 'Assign'}
+          Assign
         </Button>
       </div>
-      {!compact && (
-        <Button variant="secondary" size="sm" icon={Sparkles} className="w-full" onClick={() => request({ auto: true })} disabled={assign.isPending}>
-          Auto-assign by workload
-        </Button>
-      )}
+      <Button variant="secondary" size="sm" icon={Sparkles} className="w-full" onClick={() => request({ auto: true })} disabled={assign.isPending}>
+        Auto-assign by workload
+      </Button>
       <ConfirmDialog
         open={Boolean(confirm)}
         onClose={() => setConfirm(null)}
