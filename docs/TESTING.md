@@ -59,6 +59,8 @@ A Playwright script drove the real UI (Vite dev server + API) in Chromium. Every
 | 13 | Employee navigates to `/admin/dashboard` | Redirected to their own dashboard |
 | 14 | Mobile (390 × 844): dashboard, drawer navigation, My Tickets | Stacked cards, drawer works, no horizontal page overflow |
 | 15 | Tablet (820 × 1180): My Tickets | No horizontal page overflow |
+| 16 | Landing page (`/`) at 1440 px and 390 px: FAQ accordion, mobile menu with anchor links, "Get started" → `/register` | Accordion toggles, menu opens/closes, navigation works, no horizontal overflow |
+| 17 | Focus and error states on inputs (cream and sand surfaces) | 2px black focus ring and 2px error ring present |
 
 The only browser console error was the expected 401 from the deliberate wrong-password attempt in step 1.
 

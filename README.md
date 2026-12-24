@@ -4,7 +4,7 @@
 
 Employees report IT incidents, support agents investigate and resolve them, and administrators manage users, assignments and service performance — with workload-based auto-assignment, SLA deadlines, a full activity timeline and strict server-side separation of public replies and internal staff notes.
 
-![Admin dashboard](docs/screenshots/05-admin-dashboard.png)
+![ResolveHub landing page](docs/screenshots/00-landing.png)
 
 ---
 
@@ -63,6 +63,7 @@ Employees report IT incidents, support agents investigate and resolve them, and 
 - **Settings**: SLA targets per priority and the auto-assignment switch.
 
 ### Everyone
+- Public landing page (`/`) with features, workflow, roles, FAQ and sign-up calls to action; signed-in users go straight to their workspace.
 - In-app notifications (bell with unread badge + full page) for assignments, replies, status and priority changes.
 - Profile and password change.
 - Responsive layout: persistent sidebar on desktop, collapsible sidebar, drawer navigation and stacked ticket cards on mobile.
@@ -74,7 +75,7 @@ Employees report IT incidents, support agents investigate and resolve them, and 
 | --- | --- | --- |
 | Frontend | **React 19**, **Vite** | Component-based UI with fast dev server and builds |
 | Routing | **React Router** | Client-side routing with role-guarded route trees |
-| Styling | **Tailwind CSS v4** | Design tokens from the UI guide, consistent responsive UI |
+| Styling | **Tailwind CSS v4** | Design tokens following the provided reference design (cream / sand / olive palette, Satoshi + Instrument Serif) |
 | Server state | **TanStack Query** | Caching, loading states and refetching after mutations |
 | HTTP | **Axios** | One central client with auth header and 401 handling |
 | Charts | **Recharts** | Dashboard and report visualisations from API data |
@@ -349,6 +350,7 @@ See **[docs/TESTING.md](docs/TESTING.md)** for the full list of test cases and r
 
 | | |
 | --- | --- |
+| ![Landing](docs/screenshots/00-landing.png) **Landing page** | ![Landing features](docs/screenshots/00-landing-features.png) **Landing — features** |
 | ![Login](docs/screenshots/01-login.png) **Login** | ![Employee dashboard](docs/screenshots/02-employee-dashboard.png) **Employee overview** |
 | ![Create ticket](docs/screenshots/03-create-ticket.png) **Create ticket** | ![My tickets](docs/screenshots/04-my-tickets.png) **My tickets** |
 | ![Agent queue](docs/screenshots/10-agent-queue.png) **Agent queue** | ![Ticket workspace](docs/screenshots/11-agent-ticket-detail.png) **Agent ticket workspace with internal note** |
@@ -383,6 +385,7 @@ These are the judgement calls made where the specification left room:
 7. **Port 5050**: macOS uses port 5000 for AirPlay Receiver.
 8. **Reports** are computed in UTC and labelled as such.
 9. **Seed data** gives every screen realistic persisted data; all dashboard numbers come from the API, never hard-coded values.
+10. **Visual design** follows the supplied reference HTML (a Framer/Frameblox landing template): its palette (cream `#FFF8ED`, sand `#F2E8D8`, tan `#BDAC93`, olive `#5A694E`, mint `#E6FFD1`), Satoshi headings with Instrument Serif accents, 30px filled cards, black pill buttons with an arrow chip, pill inputs, FAQ accordion and black footer. The template's photos, marketing copy and branding were **not** reused: the landing page uses ResolveHub's own copy and screenshots of the app. Satoshi is loaded from Fontshare (free licence) and Instrument Serif (SIL OFL) is bundled via `@fontsource`. The reference has no dashboard screens, so the app shell (sidebar, tables, forms, charts) applies the same design system to the role workspaces.
 
 ## Known limitations and future work
 
