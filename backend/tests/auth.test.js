@@ -22,7 +22,7 @@ describe('Authentication', () => {
     assert.match(stored.passwordHash, /^\$2[aby]\$/);
   });
 
-  it('ignores attempts to self-register with a privileged role', async () => {
+  it('rejects attempts to self-register with a privileged role', async () => {
     const res = await api().post('/api/auth/register').send({ ...valid, role: 'admin' });
     assert.equal(res.status, 400); // strict schema rejects unknown "role" field
     assert.equal(await User.countDocuments(), 0);
