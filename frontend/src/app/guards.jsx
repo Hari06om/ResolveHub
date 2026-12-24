@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { PageLoader } from '../components/common/Spinner.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -34,8 +35,10 @@ export function GuestOnly() {
   return <Outlet />;
 }
 
-export function RoleHomeRedirect() {
+/** "/" shows the public landing page, or sends signed-in users to their workspace. */
+export function HomeRoute({ landing }) {
   const { status, user } = useAuth();
   if (status === 'loading') return <FullPageLoader />;
-  return <Navigate to={status === 'authenticated' ? ROLE_HOME[user.role] : '/login'} replace />;
+  if (status === 'authenticated') return <Navigate to={ROLE_HOME[user.role]} replace />;
+  return <Suspense fallback={<FullPageLoader />}>{landing}</Suspense>;
 }

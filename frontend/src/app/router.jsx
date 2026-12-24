@@ -5,9 +5,10 @@ import AuthLayout from '../layouts/AuthLayout.jsx';
 import LoginPage from '../pages/auth/LoginPage.jsx';
 import RegisterPage from '../pages/auth/RegisterPage.jsx';
 import NotFound from '../pages/NotFound.jsx';
-import { GuestOnly, RequireAuth, RequireRole, RoleHomeRedirect } from './guards.jsx';
+import { GuestOnly, HomeRoute, RequireAuth, RequireRole } from './guards.jsx';
 
 // Pages are code-split so each role only downloads what it uses.
+const LandingPage = lazy(() => import('../pages/public/LandingPage.jsx'));
 const EmployeeDashboard = lazy(() => import('../pages/employee/EmployeeDashboard.jsx'));
 const MyTickets = lazy(() => import('../pages/employee/MyTickets.jsx'));
 const CreateTicket = lazy(() => import('../pages/employee/CreateTicket.jsx'));
@@ -28,7 +29,7 @@ const NotificationsPage = lazy(() => import('../pages/shared/NotificationsPage.j
 const ProfilePage = lazy(() => import('../pages/shared/ProfilePage.jsx'));
 
 export const router = createBrowserRouter([
-  { path: '/', element: <RoleHomeRedirect /> },
+  { path: '/', element: <HomeRoute landing={<LandingPage />} /> },
   {
     element: <GuestOnly />,
     children: [
