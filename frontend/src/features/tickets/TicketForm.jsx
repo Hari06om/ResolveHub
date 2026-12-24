@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { FileText, Paperclip, Send, X } from 'lucide-react';
+import { FileText, Paperclip, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import Alert from '../../components/common/Alert.jsx';
 import Button from '../../components/common/Button.jsx';
@@ -87,7 +87,7 @@ export default function TicketForm({ onSubmit, submitting, onCancel }) {
       </FormField>
 
       <fieldset>
-        <legend className="text-sm font-medium text-slate-800">
+        <legend className="text-sm font-medium text-ink">
           Priority <span className="text-danger">*</span>
         </legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -97,29 +97,29 @@ export default function TicketForm({ onSubmit, submitting, onCancel }) {
               <label
                 key={priority}
                 className={clsx(
-                  'relative flex cursor-pointer flex-col rounded-lg border p-3 transition-colors',
-                  selected ? 'border-primary bg-primary-soft ring-1 ring-primary' : 'border-slate-200 hover:border-slate-300',
+                  'relative flex cursor-pointer flex-col rounded-panel border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-black',
+                  selected ? 'border-transparent bg-ink text-white' : 'border-transparent bg-canvas hover:bg-white',
                 )}
               >
                 <input type="radio" name="priority" value={priority} checked={selected} onChange={() => update('priority', priority)} className="sr-only" />
-                <span className="flex items-center gap-2 text-sm font-medium text-navy">
+                <span className={clsx('flex items-center gap-2 text-sm font-bold', selected ? 'text-white' : 'text-ink')}>
                   <span className={clsx('size-2 rounded-full', PRIORITY_DOT[priority])} aria-hidden />
                   {priority}
                 </span>
-                <span className="mt-1 text-xs text-slate-500">{PRIORITY_HELP[priority]}</span>
+                <span className={clsx('mt-1 text-xs', selected ? 'text-white/70' : 'text-ink/60')}>{PRIORITY_HELP[priority]}</span>
               </label>
             );
           })}
         </div>
         {target && (
-          <p className="mt-2 text-xs text-slate-500">
-            Target: first response within <strong className="text-slate-700">{formatHours(target.responseHours)}</strong>, resolution within{' '}
-            <strong className="text-slate-700">{formatHours(target.resolutionHours)}</strong> (calendar hours).
+          <p className="mt-2 text-xs text-ink/60">
+            Target: first response within <strong className="text-ink/85">{formatHours(target.responseHours)}</strong>, resolution within{' '}
+            <strong className="text-ink/85">{formatHours(target.resolutionHours)}</strong> (calendar hours).
           </p>
         )}
       </fieldset>
 
-      <FormField label="Description" error={errors.description} required labelAction={<span className="text-xs text-slate-400 tabular-nums">{values.description.length}/5000</span>}>
+      <FormField label="Description" error={errors.description} required labelAction={<span className="text-xs text-ink/45 tabular-nums">{values.description.length}/5000</span>}>
         <Textarea
           rows={7}
           value={values.description}
@@ -130,15 +130,15 @@ export default function TicketForm({ onSubmit, submitting, onCancel }) {
       </FormField>
 
       <div>
-        <p className="text-sm font-medium text-slate-800">
-          Attachment <span className="font-normal text-slate-500">(optional)</span>
+        <p className="text-sm font-medium text-ink">
+          Attachment <span className="font-normal text-ink/60">(optional)</span>
         </p>
         {file ? (
-          <div className="mt-2 flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
-            <FileText className="size-5 text-slate-400" aria-hidden />
+          <div className="mt-2 flex items-center gap-3 rounded-lg border border-black/10 bg-canvas px-3 py-2.5">
+            <FileText className="size-5 text-ink/45" aria-hidden />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-800">{file.name}</p>
-              <p className="text-xs text-slate-500">{formatFileSize(file.size)}</p>
+              <p className="truncate text-sm font-medium text-ink">{file.name}</p>
+              <p className="text-xs text-ink/60">{formatFileSize(file.size)}</p>
             </div>
             <Button variant="ghost" size="xs" icon={X} onClick={() => setFile(null)} aria-label="Remove attachment">
               Remove
@@ -148,7 +148,7 @@ export default function TicketForm({ onSubmit, submitting, onCancel }) {
           <div
             className={clsx(
               'mt-2 flex flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors',
-              errors.attachment ? 'border-red-300 bg-red-50/50' : 'border-slate-300 hover:border-primary/60',
+              errors.attachment ? 'border-danger/50 bg-[#fbe4d8]/50' : 'border-black/15 bg-canvas/60 hover:border-black/40',
             )}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
@@ -156,14 +156,14 @@ export default function TicketForm({ onSubmit, submitting, onCancel }) {
               pickFile(e.dataTransfer.files?.[0]);
             }}
           >
-            <Paperclip className="size-5 text-slate-400" aria-hidden />
-            <p className="mt-2 text-sm text-slate-600">
+            <Paperclip className="size-5 text-ink/45" aria-hidden />
+            <p className="mt-2 text-sm text-ink/70">
               Drag a file here or{' '}
-              <button type="button" onClick={() => fileInput.current?.click()} className="font-medium text-primary hover:underline">
+              <button type="button" onClick={() => fileInput.current?.click()} className="font-bold text-ink underline underline-offset-4">
                 browse
               </button>
             </p>
-            <p className="mt-1 text-xs text-slate-500">PNG, JPG, GIF, WEBP, PDF or TXT · up to {ATTACHMENT_MAX_MB} MB</p>
+            <p className="mt-1 text-xs text-ink/60">PNG, JPG, GIF, WEBP, PDF or TXT · up to {ATTACHMENT_MAX_MB} MB</p>
             <input
               ref={fileInput}
               type="file"
@@ -182,11 +182,11 @@ export default function TicketForm({ onSubmit, submitting, onCancel }) {
         )}
       </div>
 
-      <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-2 border-t border-black/[0.07] pt-5 sm:flex-row sm:justify-end">
         <Button variant="secondary" onClick={onCancel} disabled={submitting}>
           Cancel
         </Button>
-        <Button type="submit" icon={Send} loading={submitting}>
+        <Button type="submit" arrow loading={submitting}>
           {submitting ? 'Submitting…' : 'Submit ticket'}
         </Button>
       </div>

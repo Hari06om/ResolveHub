@@ -25,7 +25,7 @@ export default function FormField({ label, hint, error, required, children, clas
     <div className={clsx('space-y-1.5', className)}>
       {label && (
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={id} className="block text-sm font-medium text-slate-800">
+          <label htmlFor={id} className="block text-[13px] font-medium text-ink">
             {label}
             {required && <span className="ml-0.5 text-danger" aria-hidden>*</span>}
           </label>
@@ -34,7 +34,7 @@ export default function FormField({ label, hint, error, required, children, clas
       )}
       {control}
       {hint && !error && (
-        <p id={hintId} className="text-xs text-slate-500">
+        <p id={hintId} className="text-xs text-ink/55">
           {hint}
         </p>
       )}

@@ -83,7 +83,7 @@ export default function AgentQueue() {
               title="Work queue"
               description="Quick actions: open · change status · add reply. Internal notes are visible to support staff only."
               action={
-                <Link to="/agent/tickets" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                <Link to="/agent/tickets" className="inline-flex items-center gap-1 text-sm font-bold text-ink underline-offset-4 hover:underline">
                   All assigned <ArrowRight className="size-4" />
                 </Link>
               }

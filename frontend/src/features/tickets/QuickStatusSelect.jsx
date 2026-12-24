@@ -28,7 +28,7 @@ export default function QuickStatusSelect({ ticket, excludeClosed = true }) {
       defaultValue=""
       disabled={changeStatus.isPending}
       onChange={onChange}
-      className="h-7 rounded-md border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none disabled:opacity-50"
+      className="h-7 rounded-full border-0 bg-canvas px-3 text-xs font-medium text-ink ring-1 ring-black/10 ring-inset hover:bg-white focus:ring-2 focus:ring-black focus:outline-none disabled:opacity-50"
     >
       <option value="">Change status…</option>
       {options.map((s) => (

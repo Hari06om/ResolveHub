@@ -33,10 +33,10 @@ function downloadCsv(report) {
 }
 
 function ComplianceBar({ value }) {
-  if (value === null || value === undefined) return <span className="text-slate-400">—</span>;
+  if (value === null || value === undefined) return <span className="text-ink/45">—</span>;
   return (
     <span className="flex items-center gap-2">
-      <span className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-100">
+      <span className="h-1.5 w-20 overflow-hidden rounded-full bg-black/[0.06]">
         <span className={clsx('block h-full rounded-full', value >= 90 ? 'bg-success' : value >= 70 ? 'bg-amber-500' : 'bg-danger')} style={{ width: `${value}%` }} />
       </span>
       <span className="tabular-nums">{value}%</span>
@@ -102,8 +102,8 @@ export default function ReportsPage() {
           </form>
           {rangeError && <p className="mt-2 text-sm font-medium text-danger">{rangeError}</p>}
           {data && (
-            <p className="mt-4 flex items-center gap-2 rounded-lg bg-primary-soft px-3 py-2 text-sm text-blue-900">
-              <CalendarRange className="size-4 text-primary" aria-hidden />
+            <p className="mt-4 flex items-center gap-2 rounded-full bg-canvas px-4 py-2.5 text-sm text-ink">
+              <CalendarRange className="size-4 text-olive" aria-hidden />
               Showing <strong>{formatDay(data.range.from)}</strong> – <strong>{formatDay(data.range.to)}</strong> ({data.range.days} days, {data.range.timezone})
             </p>
           )}
@@ -158,8 +158,8 @@ export default function ReportsPage() {
             <Card className="overflow-hidden">
               <CardHeader title="Workload per agent" description="Resolved in range; active is current" />
               <div className="scrollbar-thin overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-100 text-sm">
-                  <thead className="bg-slate-50/70 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase">
+                <table className="min-w-full divide-y divide-black/[0.07] text-sm">
+                  <thead className="bg-black/[0.03] text-left text-xs font-medium whitespace-nowrap text-ink/55">
                     <tr>
                       <th className="px-5 py-2.5">Agent</th>
                       <th className="px-4 py-2.5">Active</th>
@@ -168,12 +168,12 @@ export default function ReportsPage() {
                       <th className="px-5 py-2.5">SLA met</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-black/[0.07]">
                     {data.agents.map((a) => (
                       <tr key={a._id}>
-                        <td className="px-5 py-3 font-medium text-navy">
+                        <td className="px-5 py-3 font-medium text-ink">
                           {a.name}
-                          {!a.isActive && <span className="ml-2 text-xs font-normal text-slate-400">(deactivated)</span>}
+                          {!a.isActive && <span className="ml-2 text-xs font-normal text-ink/45">(deactivated)</span>}
                         </td>
                         <td className="px-4 py-3 tabular-nums">{a.activeTickets}</td>
                         <td className="px-4 py-3 tabular-nums">{a.resolved}</td>
@@ -189,8 +189,8 @@ export default function ReportsPage() {
             </Card>
             <Card className="overflow-hidden">
               <CardHeader title="SLA compliance by priority" description="Tickets resolved in range" />
-              <table className="min-w-full divide-y divide-slate-100 text-sm">
-                <thead className="bg-slate-50/70 text-left text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+              <table className="min-w-full divide-y divide-black/[0.07] text-sm">
+                <thead className="bg-black/[0.03] text-left text-xs font-medium text-ink/55">
                   <tr>
                     <th className="px-5 py-2.5">Priority</th>
                     <th className="px-4 py-2.5">Resolved</th>
@@ -198,7 +198,7 @@ export default function ReportsPage() {
                     <th className="px-5 py-2.5">Met</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-black/[0.07]">
                   {data.slaByPriority.map((row) => (
                     <tr key={row.priority}>
                       <td className="px-5 py-3">

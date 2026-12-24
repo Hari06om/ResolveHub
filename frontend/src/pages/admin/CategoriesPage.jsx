@@ -105,17 +105,17 @@ export default function CategoriesPage() {
         ) : categories.length === 0 ? (
           <EmptyState icon={Tags} title="No categories yet" description="Employees need at least one category to raise a ticket." />
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-black/[0.07]">
             {categories.map((category) => (
               <li key={category._id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
                 <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 font-medium text-navy">
+                  <p className="flex items-center gap-2 font-medium text-ink">
                     {category.name}
-                    {!category.isActive && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-500">Disabled</span>}
+                    {!category.isActive && <span className="rounded bg-black/[0.06] px-1.5 py-0.5 text-[11px] font-medium text-ink/60">Disabled</span>}
                   </p>
-                  <p className="text-sm text-slate-500">{category.description || 'No description'}</p>
+                  <p className="text-sm text-ink/60">{category.description || 'No description'}</p>
                 </div>
-                <span className="text-sm text-slate-500 tabular-nums">
+                <span className="text-sm text-ink/60 tabular-nums">
                   {category.ticketCount} ticket{category.ticketCount === 1 ? '' : 's'}
                 </span>
                 <div className="flex items-center gap-4">
@@ -124,7 +124,7 @@ export default function CategoriesPage() {
                     checked={category.isActive}
                     disabled={save.isPending}
                     onChange={(value) => toggle(category, value)}
-                    label={<span className="text-sm font-normal text-slate-600">{category.isActive ? 'Enabled' : 'Disabled'}</span>}
+                    label={<span className="text-sm font-normal text-ink/70">{category.isActive ? 'Enabled' : 'Disabled'}</span>}
                   />
                   <Button size="xs" variant="secondary" icon={Pencil} onClick={() => setEditing(category)}>
                     Edit

@@ -10,7 +10,7 @@ const PasswordInput = forwardRef(function PasswordInput(props, ref) {
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-600"
+        className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-ink/45 hover:text-ink/70"
         aria-label={visible ? 'Hide password' : 'Show password'}
       >
         {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

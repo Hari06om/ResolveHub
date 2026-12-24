@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 
 export default function Skeleton({ className }) {
-  return <div className={clsx('animate-pulse rounded-md bg-slate-200/70', className)} aria-hidden />;
+  return <div className={clsx('animate-pulse rounded-md bg-black/[0.07]', className)} aria-hidden />;
 }
 
 export function SkeletonRows({ rows = 5 }) {

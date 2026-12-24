@@ -1,26 +1,52 @@
 @import 'tailwindcss';
 
-/* ResolveHub design tokens (from the UI guide) */
+/*
+ * ResolveHub design tokens, following the provided reference design:
+ * cream canvas, sand / tan / olive / mint surfaces, black pill actions,
+ * Satoshi for UI text and Instrument Serif for accents and figures.
+ */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Satoshi', 'Satoshi Placeholder', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
 
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eff6ff;
+  /* Surfaces */
+  --color-canvas: #fff8ed; /* page background (cream) */
+  --color-sand: #f2e8d8; /* cards, sidebar, inputs on cream */
+  --color-tan: #bdac93;
+  --color-olive: #5a694e;
+  --color-olive-dark: #47543d;
+  --color-sage: #a0ba8a;
+  --color-mint: #e6ffd1;
+  --color-ink: #1e2024; /* headings and strong text */
 
-  --color-navy: #14213d;
-  --color-navy-800: #1a2a4b;
-  --color-navy-700: #23375e;
-  --color-navy-600: #34497a;
+  /* Actions: black pill buttons with a #3d3d3d arrow chip */
+  --color-primary: #000000;
+  --color-primary-hover: #2b2b2b;
+  --color-primary-chip: #3d3d3d;
+  --color-primary-soft: #f2e8d8;
 
-  --color-canvas: #f4f6fa;
-
-  --color-success: #15803d;
+  /* Status */
+  --color-success: #5a694e;
   --color-warning: #b45309;
-  --color-danger: #dc2626;
+  --color-danger: #c2410c;
 
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
-  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.08);
+  /* Warm neutral scale (replaces cool slate across the app) */
+  --color-slate-50: #fbf4e8;
+  --color-slate-100: #efe5d4;
+  --color-slate-200: #e3d8c5;
+  --color-slate-300: #d2c5ae;
+  --color-slate-400: #a39885;
+  --color-slate-500: #77705f;
+  --color-slate-600: #5b5549;
+  --color-slate-700: #3f3b33;
+  --color-slate-800: #2a2824;
+  --color-slate-900: #1e2024;
+
+  --radius-card: 30px;
+  --radius-panel: 20px;
+
+  --shadow-card: none;
+  --shadow-pop: 0 18px 40px -12px rgb(30 32 36 / 0.25), 0 4px 10px -4px rgb(30 32 36 / 0.1);
 
   --animate-fade-in: fade-in 150ms ease-out;
   --animate-slide-up: slide-up 200ms ease-out;
@@ -48,42 +74,54 @@
   }
 
   body {
-    @apply bg-canvas text-slate-700;
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-canvas font-sans text-ink;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4 {
-    @apply text-navy;
+    @apply text-ink;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-ink;
   }
 
   ::selection {
-    @apply bg-primary/15;
+    @apply bg-sage/40;
   }
 }
 
 @layer components {
+  /* Reference cards: filled sand surface, 30px radius, no border or shadow. */
   .card {
-    @apply rounded-xl border border-slate-200/80 bg-white shadow-card;
+    @apply rounded-card bg-sand;
   }
 
+  /* Reference inputs: filled pill, no border, 2px black focus ring. */
   .input-base {
-    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs
-      placeholder:text-slate-400 transition-colors
-      focus:border-primary focus:ring-3 focus:ring-primary/15 focus:outline-none
-      disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+    @apply block min-h-11 w-full rounded-[24px] border-0 bg-canvas px-4 py-2.5 text-sm text-ink
+      ring-1 ring-black/5 transition-shadow ring-inset placeholder:text-black/45
+      focus:ring-2 focus:ring-black focus:outline-none
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* On cream surfaces (modals, auth pages) inputs flip to sand, as in the reference contact form. */
+  .surface-cream .input-base {
+    @apply bg-sand;
   }
 
   .input-error {
-    @apply border-danger focus:border-danger focus:ring-danger/15;
+    @apply ring-2 ring-danger focus:ring-danger;
+  }
+
+  .serif {
+    @apply font-serif font-normal tracking-normal;
   }
 
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+    scrollbar-color: rgb(30 32 36 / 0.25) transparent;
   }
 }
 

@@ -50,7 +50,7 @@ export default function Modal({ open, onClose, title, description, children, foo
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
-      <div className="absolute inset-0 animate-fade-in bg-navy/50 backdrop-blur-[2px]" onClick={dismissible ? onClose : undefined} aria-hidden />
+      <div className="absolute inset-0 animate-fade-in bg-ink/40 backdrop-blur-[3px]" onClick={dismissible ? onClose : undefined} aria-hidden />
       <div
         ref={panelRef}
         role="dialog"
@@ -58,17 +58,17 @@ export default function Modal({ open, onClose, title, description, children, foo
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         className={clsx(
-          'relative flex max-h-[92vh] w-full animate-slide-up flex-col rounded-t-2xl bg-white shadow-pop sm:rounded-2xl',
+          'surface-cream relative flex max-h-[92vh] w-full animate-slide-up flex-col rounded-t-card bg-canvas shadow-pop sm:rounded-card',
           { sm: 'sm:max-w-md', md: 'sm:max-w-lg', lg: 'sm:max-w-2xl' }[size],
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 px-7 pt-7 pb-2">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold text-navy">
+            <h2 id={titleId} className="text-2xl font-bold text-ink">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-slate-500">
+              <p id={descriptionId} className="mt-1 text-sm text-ink/60">
                 {description}
               </p>
             )}
@@ -77,15 +77,15 @@ export default function Modal({ open, onClose, title, description, children, foo
             <button
               type="button"
               onClick={onClose}
-              className="-mr-2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="-mr-2 rounded-full p-2 text-ink/50 hover:bg-black/5 hover:text-ink"
               aria-label="Close dialog"
             >
               <X className="size-5" />
             </button>
           )}
         </div>
-        <div className="scrollbar-thin overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="flex flex-col-reverse gap-2 border-t border-slate-100 px-6 py-4 sm:flex-row sm:justify-end">{footer}</div>}
+        <div className="scrollbar-thin overflow-y-auto px-7 py-5">{children}</div>
+        {footer && <div className="flex flex-col-reverse gap-2 px-7 pt-2 pb-7 sm:flex-row sm:justify-end">{footer}</div>}
       </div>
     </div>,
     document.body,

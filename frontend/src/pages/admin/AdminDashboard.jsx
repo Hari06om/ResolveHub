@@ -56,21 +56,21 @@ export default function AdminDashboard() {
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="card flex items-center gap-4 p-5">
-          <span className="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+          <span className="flex size-11 items-center justify-center rounded-full bg-canvas text-ink">
             <Gauge className="size-5" aria-hidden />
           </span>
           <div>
-            <p className="text-sm text-slate-500">Average resolution time</p>
-            <p className="text-xl font-semibold text-navy">{isLoading ? '…' : formatHours(data?.avgResolutionHours)}</p>
+            <p className="text-sm text-ink/60">Average resolution time</p>
+            <p className="text-xl font-semibold text-ink">{isLoading ? '…' : formatHours(data?.avgResolutionHours)}</p>
           </div>
         </div>
         <div className="card flex items-center gap-4 p-5">
-          <span className="flex size-11 items-center justify-center rounded-xl bg-green-50 text-success">
+          <span className="flex size-11 items-center justify-center rounded-panel bg-green-50 text-success">
             <CircleCheck className="size-5" aria-hidden />
           </span>
           <div>
-            <p className="text-sm text-slate-500">Resolution SLA compliance</p>
-            <p className="text-xl font-semibold text-navy">{isLoading ? '…' : formatPercent(data?.slaCompliance)}</p>
+            <p className="text-sm text-ink/60">Resolution SLA compliance</p>
+            <p className="text-xl font-semibold text-ink">{isLoading ? '…' : formatPercent(data?.slaCompliance)}</p>
           </div>
         </div>
       </div>

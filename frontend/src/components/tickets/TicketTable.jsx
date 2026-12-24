@@ -42,11 +42,11 @@ const RESPONSIVE = {
 };
 
 function PersonCell({ person, emptyLabel = 'Unassigned' }) {
-  if (!person) return <span className="text-sm text-slate-400 italic">{emptyLabel}</span>;
+  if (!person) return <span className="text-sm text-ink/45 italic">{emptyLabel}</span>;
   return (
     <span className="flex items-center gap-2">
       <Avatar name={person.name} size="xs" />
-      <span className="truncate text-sm text-slate-700">{person.name}</span>
+      <span className="truncate text-sm text-ink/85">{person.name}</span>
     </span>
   );
 }
@@ -55,18 +55,18 @@ function Cell({ column, ticket, renderActions, columns }) {
   switch (column) {
     case 'reference':
       return (
-        <Link to={`/tickets/${ticket._id}`} className="font-mono text-xs font-semibold whitespace-nowrap text-primary hover:underline" onClick={(e) => e.stopPropagation()}>
+        <Link to={`/tickets/${ticket._id}`} className="font-mono text-xs font-bold whitespace-nowrap text-ink underline-offset-4 hover:underline" onClick={(e) => e.stopPropagation()}>
           {ticket.reference}
         </Link>
       );
     case 'subject':
       return (
         <div className="max-w-[15rem] min-w-0 2xl:max-w-sm">
-          <p className="flex items-center gap-1.5 truncate text-sm font-medium text-navy">
+          <p className="flex items-center gap-1.5 truncate text-sm font-medium text-ink">
             <span className="truncate">{ticket.title}</span>
-            {ticket.attachments?.length > 0 && <Paperclip className="size-3.5 shrink-0 text-slate-400" aria-label="Has attachment" />}
+            {ticket.attachments?.length > 0 && <Paperclip className="size-3.5 shrink-0 text-ink/45" aria-label="Has attachment" />}
           </p>
-          <p className="truncate text-xs text-slate-500">
+          <p className="truncate text-xs text-ink/60">
             {ticket.category?.name}
             {/* Requester moves here when its own column is hidden. */}
             {columns.includes('requester') && ticket.createdBy && <span className="2xl:hidden"> · {ticket.createdBy.name}</span>}
@@ -74,7 +74,7 @@ function Cell({ column, ticket, renderActions, columns }) {
         </div>
       );
     case 'category':
-      return <span className="text-sm text-slate-600">{ticket.category?.name ?? '—'}</span>;
+      return <span className="text-sm text-ink/70">{ticket.category?.name ?? '—'}</span>;
     case 'priority':
       return <PriorityBadge priority={ticket.priority} />;
     case 'status':
@@ -87,12 +87,12 @@ function Cell({ column, ticket, renderActions, columns }) {
       return <PersonCell person={ticket.assignedTo} />;
     case 'created':
       return (
-        <span className="text-sm whitespace-nowrap text-slate-600" title={new Date(ticket.createdAt).toLocaleString()}>
+        <span className="text-sm whitespace-nowrap text-ink/70" title={new Date(ticket.createdAt).toLocaleString()}>
           {formatDate(ticket.createdAt)}
         </span>
       );
     case 'updated':
-      return <span className="text-sm whitespace-nowrap text-slate-600">{formatRelative(ticket.updatedAt)}</span>;
+      return <span className="text-sm whitespace-nowrap text-ink/70">{formatRelative(ticket.updatedAt)}</span>;
     case 'actions':
       return <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>{renderActions?.(ticket)}</div>;
     default:
@@ -111,7 +111,7 @@ function SortHeader({ column, sort, onSortChange }) {
     <button
       type="button"
       onClick={() => onSortChange(active && options.length === 1 ? 'newest' : next)}
-      className={clsx('inline-flex items-center gap-1 uppercase hover:text-slate-700', active && 'text-primary')}
+      className={clsx('inline-flex items-center gap-1 hover:text-ink', active && 'font-bold text-ink')}
     >
       {HEADERS[column]}
       <Icon className="size-3.5" aria-hidden />
@@ -148,15 +148,15 @@ export default function TicketTable({
     <>
       {/* Desktop / tablet table */}
       <div className="scrollbar-thin hidden overflow-x-auto md:block">
-        <table className="min-w-full divide-y divide-slate-100">
-          <thead className="bg-slate-50/70">
+        <table className="min-w-full divide-y divide-black/[0.07]">
+          <thead className="bg-black/[0.03]">
             <tr>
               {columns.map((column) => (
                 <th
                   key={column}
                   scope="col"
                   className={clsx(
-                    'px-4 py-2.5 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase first:pl-5 last:pr-5',
+                    'px-4 py-2.5 text-left text-xs font-medium whitespace-nowrap text-ink/55 first:pl-5 last:pr-5',
                     column === 'actions' && 'text-right',
                     RESPONSIVE[column],
                   )}
@@ -167,12 +167,12 @@ export default function TicketTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white">
+          <tbody className="divide-y divide-black/[0.07]">
             {tickets.map((ticket) => (
               <tr
                 key={ticket._id}
                 onClick={() => navigate(`/tickets/${ticket._id}`)}
-                className="cursor-pointer transition-colors hover:bg-slate-50/80"
+                className="cursor-pointer transition-colors hover:bg-black/[0.03]"
               >
                 {columns.map((column) => (
                   <td key={column} className={clsx('px-4 py-3 align-middle first:pl-5 last:pr-5', RESPONSIVE[column])}>
@@ -186,7 +186,7 @@ export default function TicketTable({
       </div>
 
       {/* Mobile cards */}
-      <ul className="divide-y divide-slate-100 md:hidden">
+      <ul className="divide-y divide-black/[0.07] md:hidden">
         {tickets.map((ticket) => (
           <li key={ticket._id}>
             <div
@@ -194,14 +194,14 @@ export default function TicketTable({
               tabIndex={0}
               onClick={() => navigate(`/tickets/${ticket._id}`)}
               onKeyDown={(e) => e.key === 'Enter' && navigate(`/tickets/${ticket._id}`)}
-              className="block space-y-2 px-4 py-3.5 active:bg-slate-50"
+              className="block space-y-2 px-4 py-3.5 active:bg-black/[0.03]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-primary">{ticket.reference}</span>
+                <span className="font-mono text-xs font-bold text-ink">{ticket.reference}</span>
                 <StatusBadge status={ticket.status} />
               </div>
-              <p className="text-sm font-medium text-navy">{ticket.title}</p>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <p className="text-sm font-medium text-ink">{ticket.title}</p>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-ink/60">
                 <PriorityBadge priority={ticket.priority} />
                 {columns.includes('sla') && <SlaBadge clock={ticket.sla?.resolution} createdAt={ticket.createdAt} />}
                 <span>{ticket.category?.name}</span>
@@ -209,7 +209,7 @@ export default function TicketTable({
                 <span>{formatRelative(ticket.createdAt)}</span>
               </div>
               {(columns.includes('assignee') || columns.includes('requester')) && (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink/60">
                   {columns.includes('requester') && <>Requester: {ticket.createdBy?.name} · </>}
                   {ticket.assignedTo ? `Agent: ${ticket.assignedTo.name}` : 'Unassigned'}
                 </p>

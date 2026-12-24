@@ -5,7 +5,7 @@ export default function PriorityBadge({ priority, className }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset',
+        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset',
         PRIORITY_STYLES[priority],
         className,
       )}

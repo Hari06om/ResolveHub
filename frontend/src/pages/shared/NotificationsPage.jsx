@@ -47,7 +47,7 @@ export default function NotificationsPage() {
         }
       />
       <Card className="overflow-hidden">
-        <div className="flex gap-1 border-b border-slate-100 p-2" role="tablist" aria-label="Filter notifications">
+        <div className="flex gap-1 border-b border-black/[0.07] p-2" role="tablist" aria-label="Filter notifications">
           {['all', 'unread'].map((value) => (
             <button
               key={value}
@@ -58,7 +58,7 @@ export default function NotificationsPage() {
                 setFilter(value);
                 setPage(1);
               }}
-              className={clsx('rounded-md px-3 py-1.5 text-sm font-medium capitalize', filter === value ? 'bg-primary-soft text-primary' : 'text-slate-500 hover:bg-slate-50')}
+              className={clsx('rounded-full px-4 py-1.5 text-sm font-medium capitalize', filter === value ? 'bg-ink text-white' : 'text-ink/60 hover:bg-black/5')}
             >
               {value}
             </button>
@@ -71,14 +71,14 @@ export default function NotificationsPage() {
         ) : items.length === 0 ? (
           <EmptyState icon={Bell} title={filter === 'unread' ? 'No unread notifications' : 'No notifications yet'} description="You will be notified about assignments, replies and status changes." />
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-black/[0.07]">
             {items.map((n) => (
               <li key={n._id}>
-                <button type="button" onClick={() => open(n)} className={clsx('flex w-full gap-4 px-5 py-4 text-left hover:bg-slate-50', !n.isRead && 'bg-primary-soft/40')}>
-                  <span className={clsx('mt-1.5 size-2 shrink-0 rounded-full', n.isRead ? 'bg-slate-200' : 'bg-primary')} aria-hidden />
+                <button type="button" onClick={() => open(n)} className={clsx('flex w-full gap-4 px-5 py-4 text-left hover:bg-black/[0.03]', !n.isRead && 'bg-canvas/70')}>
+                  <span className={clsx('mt-1.5 size-2 shrink-0 rounded-full', n.isRead ? 'bg-black/15' : 'bg-olive')} aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className={clsx('block text-sm', n.isRead ? 'text-slate-600' : 'font-medium text-navy')}>{n.message}</span>
-                    <span className="mt-1 block text-xs text-slate-400" title={formatDateTime(n.createdAt)}>
+                    <span className={clsx('block text-sm', n.isRead ? 'text-ink/70' : 'font-medium text-ink')}>{n.message}</span>
+                    <span className="mt-1 block text-xs text-ink/45" title={formatDateTime(n.createdAt)}>
                       {formatRelative(n.createdAt)}
                       {n.ticket && ` · ${n.ticket.status}`}
                     </span>

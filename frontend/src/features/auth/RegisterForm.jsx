@@ -64,10 +64,10 @@ export default function RegisterForm() {
       <FormField label="Confirm password" error={errors.confirmPassword} required>
         <PasswordInput autoComplete="new-password" value={values.confirmPassword} onChange={update('confirmPassword')} />
       </FormField>
-      <Button type="submit" size="lg" className="w-full" loading={submitting}>
+      <Button type="submit" size="lg" className="w-full" arrow loading={submitting}>
         {submitting ? 'Creating account…' : 'Create account'}
       </Button>
-      <p className="text-center text-xs text-slate-500">
+      <p className="text-center text-xs text-ink/60">
         New accounts are created with the Employee role. Support agents and administrators are provisioned by an admin.
       </p>
     </form>

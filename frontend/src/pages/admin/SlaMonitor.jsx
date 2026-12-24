@@ -66,10 +66,10 @@ export default function SlaMonitor() {
       </div>
 
       {data?.targets && (
-        <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-600">
-          <span className="font-medium text-slate-500">Targets (response / resolution):</span>
+        <div className="mt-4 flex flex-wrap gap-2 text-xs text-ink/70">
+          <span className="font-medium text-ink/60">Targets (response / resolution):</span>
           {PRIORITIES.map((p) => (
-            <span key={p} className="rounded-md bg-white px-2 py-1 ring-1 ring-slate-200">
+            <span key={p} className="rounded-md bg-canvas px-2 py-1 ring-1 ring-slate-200">
               {p}: {formatHours(data.targets[p].responseHours)} / {formatHours(data.targets[p].resolutionHours)}
             </span>
           ))}
@@ -77,7 +77,7 @@ export default function SlaMonitor() {
       )}
 
       <Card className="mt-6 overflow-hidden">
-        <div className="grid grid-cols-2 gap-2 border-b border-slate-100 p-4 sm:flex sm:flex-wrap">
+        <div className="grid grid-cols-2 gap-2 border-b border-black/[0.07] p-4 sm:flex sm:flex-wrap">
           <Select aria-label="Filter by SLA state" size="sm" className="sm:w-40" placeholder="Any state" options={STATE_OPTIONS} value={filters.state} onChange={(e) => set('state', e.target.value)} />
           <Select aria-label="Filter by priority" size="sm" className="sm:w-40" placeholder="All priorities" options={PRIORITIES} value={filters.priority} onChange={(e) => set('priority', e.target.value)} />
           <Select
@@ -104,8 +104,8 @@ export default function SlaMonitor() {
           <EmptyState icon={CircleCheck} title={hasFilters ? 'No tickets match these filters' : 'No active tickets'} description="Nothing needs attention right now." />
         ) : (
           <div className="scrollbar-thin overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-100 text-sm">
-              <thead className="bg-slate-50/70 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase">
+            <table className="min-w-full divide-y divide-black/[0.07] text-sm">
+              <thead className="bg-black/[0.03] text-left text-xs font-medium whitespace-nowrap text-ink/55">
                 <tr>
                   <th className="px-5 py-2.5">Ticket</th>
                   <th className="px-4 py-2.5">Priority</th>
@@ -115,12 +115,12 @@ export default function SlaMonitor() {
                   <th className="px-5 py-2.5">Resolution deadline</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-black/[0.07]">
                 {data.items.map((t) => (
-                  <tr key={t._id} onClick={() => navigate(`/tickets/${t._id}`)} className="cursor-pointer hover:bg-slate-50/80">
+                  <tr key={t._id} onClick={() => navigate(`/tickets/${t._id}`)} className="cursor-pointer hover:bg-black/[0.03]">
                     <td className="max-w-xs px-5 py-3">
-                      <span className="font-mono text-xs font-semibold text-primary">{t.reference}</span>
-                      <p className="truncate font-medium text-navy">{t.title}</p>
+                      <span className="font-mono text-xs font-bold text-ink">{t.reference}</span>
+                      <p className="truncate font-medium text-ink">{t.title}</p>
                     </td>
                     <td className="px-4 py-3">
                       <PriorityBadge priority={t.priority} />
@@ -128,14 +128,14 @@ export default function SlaMonitor() {
                     <td className="hidden px-4 py-3 2xl:table-cell">
                       <StatusBadge status={t.status} />
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-slate-600">{t.assignedTo?.name ?? <span className="text-slate-400 italic">Unassigned</span>}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-ink/70">{t.assignedTo?.name ?? <span className="text-ink/45 italic">Unassigned</span>}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <SlaBadge clock={t.sla.response} createdAt={t.createdAt} />
-                      <p className="mt-1 text-xs text-slate-500">{formatDateTime(t.responseDeadline)}</p>
+                      <p className="mt-1 text-xs text-ink/60">{formatDateTime(t.responseDeadline)}</p>
                     </td>
                     <td className="px-5 py-3 whitespace-nowrap">
                       <SlaBadge clock={t.sla.resolution} createdAt={t.createdAt} />
-                      <p className="mt-1 text-xs text-slate-500">{formatDateTime(t.resolutionDeadline)}</p>
+                      <p className="mt-1 text-xs text-ink/60">{formatDateTime(t.resolutionDeadline)}</p>
                     </td>
                   </tr>
                 ))}

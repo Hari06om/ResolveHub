@@ -105,14 +105,14 @@ function SettingsForm({ settings }) {
           <form onSubmit={saveSla} noValidate>
             <div className="scrollbar-thin overflow-x-auto">
               <table className="min-w-full text-sm">
-                <thead className="bg-slate-50/70 text-left text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                <thead className="bg-black/[0.03] text-left text-xs font-medium text-ink/55">
                   <tr>
                     <th className="px-5 py-2.5">Priority</th>
                     <th className="px-4 py-2.5">First response (hours)</th>
                     <th className="px-5 py-2.5">Resolution (hours)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-black/[0.07]">
                   {PRIORITIES.map((p) => (
                     <tr key={p}>
                       <td className="px-5 py-3">
@@ -141,7 +141,7 @@ function SettingsForm({ settings }) {
                 </tbody>
               </table>
             </div>
-            <div className="space-y-4 border-t border-slate-100 px-5 py-4">
+            <div className="space-y-4 border-t border-black/[0.07] px-5 py-4">
               <Alert variant="info">Existing tickets keep their deadlines. Changing a ticket&apos;s priority recalculates its deadlines with the current targets.</Alert>
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button variant="ghost" icon={RotateCcw} onClick={() => setSla(structuredClone(DEFAULTS))}>

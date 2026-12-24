@@ -20,9 +20,9 @@ function NavItems({ items, collapsed, unread, onNavigate }) {
             title={collapsed ? item.label : undefined}
             className={({ isActive }) =>
               clsx(
-                'group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                'group relative flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors',
                 collapsed && 'justify-center px-2',
-                isActive ? 'bg-primary text-white shadow-sm' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
+                isActive ? 'bg-primary text-white' : 'text-ink/70 hover:bg-black/5 hover:text-ink',
               )
             }
           >
@@ -31,7 +31,7 @@ function NavItems({ items, collapsed, unread, onNavigate }) {
             {item.badge === 'notifications' && unread > 0 && (
               <span
                 className={clsx(
-                  'rounded-full bg-red-500 text-[10px] font-semibold text-white tabular-nums',
+                  'rounded-full bg-danger text-[10px] font-bold text-white tabular-nums',
                   collapsed ? 'absolute top-1 right-1 size-2' : 'ml-auto px-1.5 py-0.5',
                 )}
               >
@@ -56,28 +56,28 @@ export default function AppSidebar({ mobileOpen, onMobileClose, collapsed, onTog
   const body = (isDrawer) => {
     const isCollapsed = collapsed && !isDrawer;
     return (
-      <div className="flex h-full flex-col bg-navy text-white">
-        <div className={clsx('flex h-16 items-center border-b border-white/[0.08] px-4', isCollapsed ? 'justify-center' : 'justify-between')}>
-          <Logo light compact={isCollapsed} />
+      <div className="flex h-full flex-col bg-sand text-ink">
+        <div className={clsx('flex h-20 items-center px-5', isCollapsed ? 'justify-center px-3' : 'justify-between')}>
+          <Logo compact={isCollapsed} />
           {isDrawer && (
-            <button type="button" onClick={onMobileClose} className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10" aria-label="Close navigation">
+            <button type="button" onClick={onMobileClose} className="rounded-full p-2 text-ink/60 hover:bg-black/5" aria-label="Close navigation">
               <X className="size-5" />
             </button>
           )}
         </div>
-        <nav className="scrollbar-thin flex-1 overflow-y-auto px-3 py-4" aria-label="Main navigation">
+        <nav className="scrollbar-thin flex-1 overflow-y-auto px-3 py-2" aria-label="Main navigation">
           {!isCollapsed && (
-            <p className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{ROLE_LABELS[user.role]}</p>
+            <p className="mb-2 px-4 font-serif text-lg text-ink/60">{ROLE_LABELS[user.role]}</p>
           )}
           <NavItems items={items} collapsed={isCollapsed} unread={unread} onNavigate={isDrawer ? onMobileClose : undefined} />
         </nav>
-        <div className="border-t border-white/[0.08] p-3">
-          <div className={clsx('flex items-center gap-3 rounded-lg px-2 py-2', isCollapsed && 'justify-center')}>
+        <div className="m-3 rounded-panel bg-canvas p-2">
+          <div className={clsx('flex items-center gap-3 rounded-full px-2 py-2', isCollapsed && 'justify-center')}>
             <Avatar name={user.name} size="sm" />
             {!isCollapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-white">{user.name}</p>
-                <p className="truncate text-xs text-slate-400">{user.email}</p>
+                <p className="truncate text-sm font-bold text-ink">{user.name}</p>
+                <p className="truncate text-xs text-ink/55">{user.email}</p>
               </div>
             )}
           </div>
@@ -85,7 +85,7 @@ export default function AppSidebar({ mobileOpen, onMobileClose, collapsed, onTog
             type="button"
             onClick={logout}
             className={clsx(
-              'mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white',
+              'mt-1 flex w-full items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-ink/70 hover:bg-black/5 hover:text-ink',
               isCollapsed && 'justify-center px-2',
             )}
             title={isCollapsed ? 'Sign out' : undefined}
@@ -97,7 +97,7 @@ export default function AppSidebar({ mobileOpen, onMobileClose, collapsed, onTog
             <button
               type="button"
               onClick={onToggleCollapsed}
-              className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-xs text-slate-400 hover:bg-white/[0.06] hover:text-white"
+              className="mt-1 flex w-full items-center justify-center gap-2 rounded-full px-3 py-1.5 text-xs text-ink/50 hover:bg-black/5 hover:text-ink"
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               <ChevronLeft className={clsx('size-4 transition-transform', collapsed && 'rotate-180')} aria-hidden />
@@ -111,12 +111,12 @@ export default function AppSidebar({ mobileOpen, onMobileClose, collapsed, onTog
 
   return (
     <>
-      <aside className={clsx('fixed inset-y-0 left-0 z-30 hidden transition-[width] duration-200 lg:block', collapsed ? 'w-[76px]' : 'w-64')}>
+      <aside className={clsx('fixed inset-y-0 left-0 z-30 hidden transition-[width] duration-200 lg:block', collapsed ? 'w-[84px]' : 'w-68')}>
         {body(false)}
       </aside>
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <div className="absolute inset-0 animate-fade-in bg-navy/60" onClick={onMobileClose} aria-hidden />
+          <div className="absolute inset-0 animate-fade-in bg-ink/40 backdrop-blur-[2px]" onClick={onMobileClose} aria-hidden />
           <div className="relative h-full w-72 max-w-[85vw] animate-slide-in-left shadow-pop">{body(true)}</div>
         </div>
       )}

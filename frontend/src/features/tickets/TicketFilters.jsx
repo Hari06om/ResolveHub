@@ -30,7 +30,7 @@ export default function TicketFilters({ params, setParam, reset, activeFilters, 
   }, [debounced, search, params.search, setParam]);
 
   return (
-    <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:flex-wrap lg:items-center">
+    <div className="flex flex-col gap-3 border-b border-black/[0.07] p-4 lg:flex-row lg:flex-wrap lg:items-center">
       <div className="w-full shrink-0 lg:w-72">
         <label htmlFor="ticket-search" className="sr-only">
           Search this list

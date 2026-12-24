@@ -54,7 +54,7 @@ Create ticket
                 title="Recent tickets"
                 description="Your latest requests and their current status."
                 action={
-                  <Link to="/employee/tickets" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                  <Link to="/employee/tickets" className="inline-flex items-center gap-1 text-sm font-bold text-ink underline-offset-4 hover:underline">
                     View all <ArrowRight className="size-4" />
                   </Link>
                 }
@@ -83,10 +83,10 @@ Create your first ticket
               <ol className="space-y-4 px-5 py-4">
                 {STEPS.map((step, index) => (
                   <li key={step.title} className="flex gap-3">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary">{index + 1}</span>
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{index + 1}</span>
                     <div>
-                      <p className="text-sm font-medium text-navy">{step.title}</p>
-                      <p className="text-sm text-slate-500">{step.text}</p>
+                      <p className="text-sm font-medium text-ink">{step.title}</p>
+                      <p className="text-sm text-ink/60">{step.text}</p>
                     </div>
                   </li>
                 ))}

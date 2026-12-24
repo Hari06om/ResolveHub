@@ -32,17 +32,17 @@ export default function CreateTicket() {
       <PageHeader title="Create a ticket" description="Tell us what is wrong and we will route it to the right agent." />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <Card>
-          <CardBody className="p-5 sm:p-6">
+          <CardBody className="p-6 sm:p-8">
             <TicketForm onSubmit={submit} submitting={createTicket.isPending} onCancel={() => navigate('/employee/tickets')} />
           </CardBody>
         </Card>
         <aside>
-          <Card className="bg-primary-soft/40">
+          <Card tone="olive">
             <CardBody>
-              <p className="flex items-center gap-2 text-sm font-semibold text-navy">
-                <Lightbulb className="size-4 text-primary" aria-hidden /> Tips for a faster fix
+              <p className="flex items-center gap-2 font-serif text-2xl text-white">
+                <Lightbulb className="size-4 text-mint" aria-hidden /> Tips for a faster fix
               </p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600">
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-white/75">
                 {TIPS.map((tip) => (
                   <li key={tip}>{tip}</li>
                 ))}

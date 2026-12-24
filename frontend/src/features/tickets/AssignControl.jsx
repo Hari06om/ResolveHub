@@ -41,7 +41,7 @@ export default function AssignControl({ ticket, compact = false }) {
         <Select
           aria-label={`Assigned agent for ${ticket.reference}`}
           size="sm"
-          className="w-40"
+          className="w-36"
           value={currentId ?? ''}
           disabled={assign.isPending || isLoading}
           onChange={(e) => e.target.value && request({ agentId: e.target.value })}

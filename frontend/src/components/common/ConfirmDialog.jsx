@@ -33,11 +33,11 @@ export default function ConfirmDialog({
     >
       <div className="flex gap-3">
         {tone === 'danger' && (
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-danger">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#fbe4d8] text-danger">
             <TriangleAlert className="size-5" aria-hidden />
           </span>
         )}
-        <div className="space-y-3 text-sm text-slate-600">
+        <div className="space-y-3 text-sm text-ink/70">
           {message && <p>{message}</p>}
           {children}
         </div>

@@ -7,7 +7,7 @@ const ToastContext = createContext(null);
 const ICONS = {
   success: <CircleCheck className="size-5 text-success" aria-hidden />,
   error: <CircleAlert className="size-5 text-danger" aria-hidden />,
-  info: <Info className="size-5 text-primary" aria-hidden />,
+  info: <Info className="size-5 text-ink" aria-hidden />,
 };
 
 export function ToastProvider({ children }) {
@@ -47,19 +47,19 @@ export function ToastProvider({ children }) {
             key={t.id}
             role={t.type === 'error' ? 'alert' : 'status'}
             className={clsx(
-              'pointer-events-auto flex w-full max-w-sm animate-slide-up items-start gap-3 rounded-xl border bg-white p-4 shadow-pop',
-              t.type === 'error' ? 'border-red-200' : 'border-slate-200',
+              'pointer-events-auto flex w-full max-w-sm animate-slide-up items-start gap-3 rounded-panel border bg-canvas p-4 shadow-pop',
+              t.type === 'error' ? 'border-red-200' : 'border-black/10',
             )}
           >
             {ICONS[t.type]}
             <div className="min-w-0 flex-1 text-sm">
-              {t.title && <p className="font-semibold text-navy">{t.title}</p>}
-              <p className="text-slate-600">{t.message}</p>
+              {t.title && <p className="font-semibold text-ink">{t.title}</p>}
+              <p className="text-ink/70">{t.message}</p>
             </div>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="rounded-md p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="rounded-md p-0.5 text-ink/45 hover:bg-black/5 hover:text-ink/70"
               aria-label="Dismiss notification"
             >
               <X className="size-4" />

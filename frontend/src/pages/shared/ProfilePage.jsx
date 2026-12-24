@@ -83,7 +83,7 @@ function ProfileForm() {
             <Input value={user.email} disabled readOnly />
           </FormField>
           {user.role === 'agent' && (
-            <div className="rounded-lg border border-slate-200 p-4">
+            <div className="rounded-lg border border-black/10 p-4">
               <Switch id="profile-availability" checked={user.isAvailable} onChange={onAvailability} label="Available for auto-assignment" description="Turn off while on leave or at full capacity." />
             </div>
           )}
@@ -166,8 +166,8 @@ export default function ProfilePage() {
       <div className="card mb-6 flex items-center gap-4 p-5">
         <Avatar name={user.name} size="lg" />
         <div className="min-w-0">
-          <p className="truncate text-lg font-semibold text-navy">{user.name}</p>
-          <p className="truncate text-sm text-slate-500">
+          <p className="truncate text-lg font-semibold text-ink">{user.name}</p>
+          <p className="truncate text-sm text-ink/60">
             {ROLE_LABELS[user.role]} · {user.email} · member since {formatDate(user.createdAt)}
           </p>
         </div>

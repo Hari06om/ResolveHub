@@ -20,25 +20,25 @@ export default function CommentList({ comments = [], requesterId }) {
             <Avatar name={comment.author?.name} size="sm" className="mt-0.5" />
             <div
               className={clsx(
-                'min-w-0 flex-1 rounded-xl border px-4 py-3',
-                comment.isInternal ? 'border-amber-200 bg-amber-50' : isRequester ? 'border-slate-200 bg-white' : 'border-blue-100 bg-primary-soft/60',
+                'min-w-0 flex-1 rounded-panel border px-4 py-3',
+                comment.isInternal ? 'border-transparent bg-[#fbeccd]' : isRequester ? 'border-transparent bg-canvas' : 'border-transparent bg-mint',
               )}
             >
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-sm font-semibold text-navy">{comment.author?.name ?? 'Unknown user'}</span>
+                <span className="text-sm font-semibold text-ink">{comment.author?.name ?? 'Unknown user'}</span>
                 {ROLE_TAG[comment.author?.role] && (
-                  <span className="rounded bg-white/80 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200">{ROLE_TAG[comment.author.role]}</span>
+                  <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-ink/70">{ROLE_TAG[comment.author.role]}</span>
                 )}
                 {comment.isInternal && (
                   <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">
                     <Lock className="size-3" aria-hidden /> Internal note · staff only
                   </span>
                 )}
-                <time className="ml-auto text-xs text-slate-400" dateTime={comment.createdAt} title={formatDateTime(comment.createdAt)}>
+                <time className="ml-auto text-xs text-ink/45" dateTime={comment.createdAt} title={formatDateTime(comment.createdAt)}>
                   {formatRelative(comment.createdAt)}
                 </time>
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed break-words whitespace-pre-wrap text-slate-700">{comment.message}</p>
+              <p className="mt-1.5 text-sm leading-relaxed break-words whitespace-pre-wrap text-ink/85">{comment.message}</p>
             </div>
           </li>
         );

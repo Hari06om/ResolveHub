@@ -16,18 +16,18 @@ import {
 import EmptyState from '../common/EmptyState.jsx';
 import { ChartColumn } from 'lucide-react';
 
-const AXIS = { fontSize: 12, fill: '#64748b' };
-const GRID = '#e2e8f0';
+const AXIS = { fontSize: 12, fill: 'rgba(30, 32, 36, 0.6)', fontFamily: 'Satoshi, sans-serif' };
+const GRID = 'rgba(30, 32, 36, 0.08)';
 
 function ChartTooltip({ active, payload, label, valueSuffix = '' }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-pop">
-      {label && <p className="mb-1 font-semibold text-navy">{label}</p>}
+    <div className="rounded-2xl bg-ink px-3.5 py-2.5 text-xs text-white shadow-pop">
+      {label && <p className="mb-1 font-bold text-white">{label}</p>}
       {payload.map((entry) => (
-        <p key={entry.dataKey ?? entry.name} className="flex items-center gap-2 text-slate-600">
+        <p key={entry.dataKey ?? entry.name} className="flex items-center gap-2 text-white/75">
           <span className="size-2 rounded-full" style={{ background: entry.color || entry.payload?.fill }} />
-          {entry.name}: <span className="font-semibold text-slate-800 tabular-nums">{entry.value ?? '—'}{entry.value !== null && valueSuffix}</span>
+          {entry.name}: <span className="font-bold text-white tabular-nums">{entry.value ?? '—'}{entry.value !== null && valueSuffix}</span>
         </p>
       ))}
     </div>
@@ -50,10 +50,10 @@ export function CategoryBarChart({ data, xKey, yKey = 'count', colors, height = 
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis dataKey={xKey} tick={AXIS} axisLine={false} tickLine={false} interval={0} />
           <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
-          <Tooltip cursor={{ fill: '#f1f5f9' }} content={<ChartTooltip />} />
-          <Bar dataKey={yKey} name={name} radius={[6, 6, 0, 0]} maxBarSize={48} animationDuration={500}>
+          <Tooltip cursor={{ fill: 'rgba(30, 32, 36, 0.04)' }} content={<ChartTooltip />} />
+          <Bar dataKey={yKey} name={name} radius={[10, 10, 0, 0]} maxBarSize={52} animationDuration={500}>
             {data.map((entry) => (
-              <Cell key={entry[xKey]} fill={colors?.[entry[xKey]] ?? '#2563eb'} />
+              <Cell key={entry[xKey]} fill={colors?.[entry[xKey]] ?? '#5a694e'} />
             ))}
           </Bar>
         </BarChart>
@@ -63,7 +63,7 @@ export function CategoryBarChart({ data, xKey, yKey = 'count', colors, height = 
 }
 
 /** Horizontal bars for long labels (e.g. categories). */
-export function HorizontalBarChart({ data, labelKey = 'name', valueKey = 'count', height, color = '#2563eb', name = 'Tickets' }) {
+export function HorizontalBarChart({ data, labelKey = 'name', valueKey = 'count', height, color = '#5a694e', name = 'Tickets' }) {
   if (!hasData(data, [valueKey])) return <NoData />;
   const h = height ?? Math.max(160, data.length * 38);
   return (
@@ -73,8 +73,8 @@ export function HorizontalBarChart({ data, labelKey = 'name', valueKey = 'count'
           <CartesianGrid horizontal={false} stroke={GRID} />
           <XAxis type="number" allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
           <YAxis type="category" dataKey={labelKey} tick={AXIS} axisLine={false} tickLine={false} width={150} />
-          <Tooltip cursor={{ fill: '#f1f5f9' }} content={<ChartTooltip />} />
-          <Bar dataKey={valueKey} name={name} fill={color} radius={[0, 6, 6, 0]} maxBarSize={22} />
+          <Tooltip cursor={{ fill: 'rgba(30, 32, 36, 0.04)' }} content={<ChartTooltip />} />
+          <Bar dataKey={valueKey} name={name} fill={color} radius={[0, 10, 10, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -91,18 +91,18 @@ export function DonutChart({ data: raw, nameKey, valueKey = 'count', colors, hei
     <div style={{ height }} className="relative" role="img" aria-label={data.map((d) => `${d[nameKey]} ${d[valueKey]}`).join(', ')}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
-          <Pie data={data} dataKey={valueKey} nameKey={nameKey} innerRadius="58%" outerRadius="82%" paddingAngle={2} stroke="none" animationDuration={500}>
+          <Pie data={data} dataKey={valueKey} nameKey={nameKey} innerRadius="58%" outerRadius="82%" paddingAngle={2} stroke="#f2e8d8" strokeWidth={3} animationDuration={500}>
             {data.map((entry) => (
               <Cell key={entry[nameKey]} fill={colors[entry[nameKey]]} />
             ))}
           </Pie>
           <Tooltip content={<ChartTooltip />} />
-          <Legend iconType="circle" iconSize={8} itemSorter={null} wrapperStyle={{ fontSize: 12, color: '#475569' }} />
+          <Legend iconType="circle" iconSize={8} itemSorter={null} wrapperStyle={{ fontSize: 12, color: 'rgba(30, 32, 36, 0.7)' }} />
         </PieChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-x-0 top-[calc(50%-18px)] -translate-y-1/2 text-center">
-        <p className="text-2xl font-semibold text-navy tabular-nums">{total}</p>
-        <p className="text-xs text-slate-500">active</p>
+        <p className="font-serif text-4xl text-ink tabular-nums">{total}</p>
+        <p className="text-xs text-ink/60">active</p>
       </div>
     </div>
   );
@@ -137,7 +137,7 @@ export function TrendChart({ data, xKey = 'date', series, height = 280, valueSuf
             content={<ChartTooltip valueSuffix={valueSuffix} />}
             labelFormatter={(v) => new Date(`${v}T00:00:00Z`).toLocaleDateString(undefined, { dateStyle: 'medium', timeZone: 'UTC' })}
           />
-          <Legend iconType="circle" iconSize={8} itemSorter={null} wrapperStyle={{ fontSize: 12, color: '#475569' }} />
+          <Legend iconType="circle" iconSize={8} itemSorter={null} wrapperStyle={{ fontSize: 12, color: 'rgba(30, 32, 36, 0.7)' }} />
           {series.map((s) => (
             <Area
               key={s.key}

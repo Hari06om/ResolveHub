@@ -8,16 +8,16 @@ export default function Pagination({ pagination, onPageChange }) {
   const to = Math.min(page * limit, total);
 
   return (
-    <nav className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-3 sm:flex-row" aria-label="Pagination">
-      <p className="text-sm text-slate-500">
-        Showing <span className="font-medium text-slate-700">{from}</span>–<span className="font-medium text-slate-700">{to}</span> of{' '}
-        <span className="font-medium text-slate-700">{total}</span>
+    <nav className="flex flex-col items-center justify-between gap-3 border-t border-black/[0.07] px-6 py-4 sm:flex-row" aria-label="Pagination">
+      <p className="text-sm text-ink/60">
+        Showing <span className="font-medium text-ink">{from}</span>–<span className="font-medium text-ink">{to}</span> of{' '}
+        <span className="font-medium text-ink">{total}</span>
       </p>
       <div className="flex items-center gap-2">
         <Button variant="secondary" size="sm" icon={ChevronLeft} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
           Previous
         </Button>
-        <span className="px-1 text-sm text-slate-500">
+        <span className="px-1 text-sm text-ink/60">
           Page {page} of {totalPages}
         </span>
         <Button variant="secondary" size="sm" iconRight={ChevronRight} disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>

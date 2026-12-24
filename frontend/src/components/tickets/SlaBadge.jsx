@@ -11,7 +11,7 @@ const DUE_SOON_RATIO = 0.25;
  */
 export default function SlaBadge({ clock, createdAt, className, showIcon = true }) {
   const now = useNow();
-  if (!clock) return <span className="text-sm text-slate-400">—</span>;
+  if (!clock) return <span className="text-sm text-ink/45">—</span>;
 
   let state = clock.state;
   let label;
@@ -29,10 +29,10 @@ export default function SlaBadge({ clock, createdAt, className, showIcon = true 
   }
 
   const styles = {
-    breached: { cls: 'bg-red-50 text-red-700 ring-red-600/20', icon: TriangleAlert },
-    due_soon: { cls: 'bg-amber-50 text-amber-800 ring-amber-600/25', icon: Hourglass },
-    on_track: { cls: 'bg-slate-50 text-slate-700 ring-slate-500/20', icon: Clock },
-    met: { cls: 'bg-green-50 text-green-700 ring-green-600/20', icon: CircleCheck },
+    breached: { cls: 'bg-[#fbe4d8] text-[#9a330a] ring-[#9a330a]/20', icon: TriangleAlert },
+    due_soon: { cls: 'bg-[#fbeccd] text-[#7a4b0c] ring-[#7a4b0c]/20', icon: Hourglass },
+    on_track: { cls: 'bg-canvas text-ink/85 ring-black/10', icon: Clock },
+    met: { cls: 'bg-mint text-olive ring-olive/20', icon: CircleCheck },
   }[state];
   const Icon = styles.icon;
 

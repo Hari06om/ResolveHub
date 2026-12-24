@@ -46,15 +46,15 @@ function Attachments({ ticket }) {
   };
 
   return (
-    <div className="mt-5 border-t border-slate-100 pt-4">
-      <p className="mb-2 text-xs font-medium tracking-wide text-slate-500 uppercase">Attachments</p>
+    <div className="mt-5 border-t border-black/[0.07] pt-4">
+      <p className="mb-2 text-xs font-medium text-ink/55">Attachments</p>
       <ul className="space-y-2">
         {ticket.attachments.map((a) => (
-          <li key={a._id} className="flex items-center gap-3 rounded-lg border border-slate-200 px-3 py-2">
-            <FileText className="size-5 text-slate-400" aria-hidden />
+          <li key={a._id} className="flex items-center gap-3 rounded-lg border border-black/10 px-3 py-2">
+            <FileText className="size-5 text-ink/45" aria-hidden />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-800">{a.originalName}</p>
-              <p className="text-xs text-slate-500">{formatFileSize(a.size)}</p>
+              <p className="truncate text-sm font-medium text-ink">{a.originalName}</p>
+              <p className="text-xs text-ink/60">{formatFileSize(a.size)}</p>
             </div>
             <Button variant="secondary" size="xs" icon={Download} loading={downloading === a._id} onClick={() => download(a)}>
               Download
@@ -138,7 +138,7 @@ export default function TicketDetailPage() {
             onRetry={status >= 500 || !status ? refetch : undefined}
           />
           <div className="pb-8 text-center">
-            <Link to={backTo} className="text-sm font-medium text-primary hover:underline">
+            <Link to={backTo} className="text-sm font-bold text-ink underline underline-offset-4">
               Back to tickets
             </Link>
           </div>
@@ -153,20 +153,20 @@ export default function TicketDetailPage() {
 
   return (
     <PageContainer>
-      <Link to={backTo} className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-navy">
+      <Link to={backTo} className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink/60 hover:text-ink">
         <ArrowLeft className="size-4" /> Back to tickets
       </Link>
 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-primary">{ticket.reference}</span>
+            <span className="font-mono text-sm font-bold text-ink">{ticket.reference}</span>
             <PriorityBadge priority={ticket.priority} />
             <StatusBadge status={ticket.status} />
           </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight break-words text-navy">{ticket.title}</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Opened by <span className="font-medium text-slate-700">{ticket.createdBy?.name}</span> {formatRelative(ticket.createdAt)} · {ticket.category?.name}
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight break-words text-ink">{ticket.title}</h1>
+          <p className="mt-1 text-sm text-ink/60">
+            Opened by <span className="font-medium text-ink/85">{ticket.createdBy?.name}</span> {formatRelative(ticket.createdAt)} · {ticket.category?.name}
           </p>
         </div>
         {canEditDetails && (
@@ -187,7 +187,7 @@ export default function TicketDetailPage() {
           <Card>
             <CardHeader title="Description" />
             <CardBody>
-              <p className="text-sm leading-relaxed break-words whitespace-pre-wrap text-slate-700">{ticket.description}</p>
+              <p className="text-sm leading-relaxed break-words whitespace-pre-wrap text-ink/85">{ticket.description}</p>
               <Attachments ticket={ticket} />
             </CardBody>
           </Card>
@@ -202,7 +202,7 @@ export default function TicketDetailPage() {
               {permissions.canComment ? (
                 <CommentComposer ticketId={ticket._id} allowInternal={permissions.canAddInternalNote} />
               ) : (
-                <p className="flex items-center gap-2 rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-500">
+                <p className="flex items-center gap-2 rounded-lg bg-canvas px-4 py-3 text-sm text-ink/60">
                   <Lock className="size-4" aria-hidden />
                   {ticket.status === 'Closed'
                     ? 'This ticket is closed and no longer accepts replies.'

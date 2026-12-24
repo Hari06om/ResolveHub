@@ -66,8 +66,8 @@ export default function AgentsPage() {
           />
         ) : (
           <div className="scrollbar-thin overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-100 text-sm">
-              <thead className="bg-slate-50/70 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase">
+            <table className="min-w-full divide-y divide-black/[0.07] text-sm">
+              <thead className="bg-black/[0.03] text-left text-xs font-medium whitespace-nowrap text-ink/55">
                 <tr>
                   <th className="px-5 py-2.5">Agent</th>
                   <th className="px-4 py-2.5">Open tickets</th>
@@ -77,15 +77,15 @@ export default function AgentsPage() {
                   <th className="px-5 py-2.5 text-right">Account</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-black/[0.07]">
                 {agents.map((agent) => (
-                  <tr key={agent._id} className={agent.isActive ? undefined : 'bg-slate-50/60'}>
+                  <tr key={agent._id} className={agent.isActive ? undefined : 'bg-canvas/60'}>
                     <td className="px-5 py-3">
                       <span className="flex items-center gap-3">
                         <Avatar name={agent.name} size="sm" />
                         <span className="min-w-0">
-                          <span className="block font-medium text-navy">{agent.name}</span>
-                          <span className="block text-xs text-slate-500">
+                          <span className="block font-medium text-ink">{agent.name}</span>
+                          <span className="block text-xs text-ink/60">
                             {agent.email} · last assigned {agent.lastAssignedAt ? formatRelative(agent.lastAssignedAt) : 'never'}
                           </span>
                         </span>
@@ -96,7 +96,7 @@ export default function AgentsPage() {
                         {agent.activeTickets}
                       </LinkButton>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 tabular-nums">{agent.resolvedTickets}</td>
+                    <td className="px-4 py-3 text-ink/70 tabular-nums">{agent.resolvedTickets}</td>
                     <td className="px-4 py-3">
                       <AvailabilityBadge agent={agent} />
                     </td>

@@ -40,15 +40,15 @@ export default function CommentComposer({ ticketId, allowInternal }) {
   };
 
   return (
-    <form onSubmit={submit} id="reply" className={clsx('rounded-xl border p-3 transition-colors', internal ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-white')}>
+    <form onSubmit={submit} id="reply" className={clsx('rounded-panel border p-3 transition-colors', internal ? 'border-amber-300 bg-amber-50/60' : 'border-black/10 bg-canvas')}>
       {allowInternal && (
-        <div className="mb-3 inline-flex rounded-lg bg-slate-100 p-1" role="tablist" aria-label="Message visibility">
+        <div className="mb-3 inline-flex rounded-lg bg-black/[0.06] p-1" role="tablist" aria-label="Message visibility">
           <button
             type="button"
             role="tab"
             aria-selected={!internal}
             onClick={() => setInternal(false)}
-            className={clsx('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium', !internal ? 'bg-white text-navy shadow-xs' : 'text-slate-500 hover:text-slate-700')}
+            className={clsx('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium', !internal ? 'bg-canvas text-ink shadow-xs' : 'text-ink/60 hover:text-ink/85')}
           >
             <MessageSquare className="size-3.5" aria-hidden /> Public reply
           </button>
@@ -57,7 +57,7 @@ export default function CommentComposer({ ticketId, allowInternal }) {
             role="tab"
             aria-selected={internal}
             onClick={() => setInternal(true)}
-            className={clsx('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium', internal ? 'bg-amber-200 text-amber-950 shadow-xs' : 'text-slate-500 hover:text-slate-700')}
+            className={clsx('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium', internal ? 'bg-amber-200 text-amber-950 shadow-xs' : 'text-ink/60 hover:text-ink/85')}
           >
             <Lock className="size-3.5" aria-hidden /> Internal note
           </button>
@@ -80,7 +80,7 @@ export default function CommentComposer({ ticketId, allowInternal }) {
           if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit(e);
         }}
         placeholder={internal ? 'Add a note for the support team. The requester will not see this.' : 'Write a reply…'}
-        className="block w-full resize-y rounded-lg border-0 bg-transparent p-1 text-sm leading-relaxed text-slate-800 placeholder:text-slate-400 focus:ring-0 focus:outline-none"
+        className="block w-full resize-y rounded-lg border-0 bg-transparent p-1 text-sm leading-relaxed text-ink placeholder:text-ink/45 focus:ring-0 focus:outline-none"
         aria-invalid={error ? true : undefined}
       />
       {error && (
@@ -88,10 +88,10 @@ export default function CommentComposer({ ticketId, allowInternal }) {
           {error}
         </p>
       )}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3">
-        <p className={clsx('text-xs', internal ? 'font-medium text-amber-900' : 'text-slate-400')}>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/10/70 pt-3">
+        <p className={clsx('text-xs', internal ? 'font-medium text-amber-900' : 'text-ink/45')}>
           {internal ? 'Visible to support staff only' : 'Visible to the requester and support staff'}
-          <span className="hidden text-slate-400 sm:inline"> · ⌘/Ctrl + Enter to send</span>
+          <span className="hidden text-ink/45 sm:inline"> · ⌘/Ctrl + Enter to send</span>
         </p>
         <Button type="submit" size="sm" icon={internal ? Lock : Send} loading={addComment.isPending} className={internal ? 'bg-amber-600 hover:bg-amber-700' : undefined}>
           {internal ? 'Add internal note' : 'Send reply'}

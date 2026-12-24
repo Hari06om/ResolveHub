@@ -18,20 +18,20 @@ import AssignControl from './AssignControl.jsx';
 function Row({ label, children }) {
   return (
     <div className="py-3 first:pt-0 last:pb-0">
-      <dt className="mb-1.5 text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</dt>
-      <dd className="text-sm text-slate-800">{children}</dd>
+      <dt className="mb-1.5 text-xs font-medium text-ink/55">{label}</dt>
+      <dd className="text-sm text-ink">{children}</dd>
     </div>
   );
 }
 
 function Person({ person, detail }) {
-  if (!person) return <span className="text-slate-400 italic">Unassigned</span>;
+  if (!person) return <span className="text-ink/45 italic">Unassigned</span>;
   return (
     <span className="flex items-center gap-2.5">
       <Avatar name={person.name} size="sm" />
       <span className="min-w-0">
-        <span className="block truncate font-medium text-navy">{person.name}</span>
-        <span className="block truncate text-xs text-slate-500">{detail ?? person.email}</span>
+        <span className="block truncate font-medium text-ink">{person.name}</span>
+        <span className="block truncate text-xs text-ink/60">{detail ?? person.email}</span>
       </span>
     </span>
   );
@@ -93,7 +93,7 @@ export default function TicketSidePanel({ ticket, permissions }) {
     <div className="space-y-4">
       <Card>
         <CardBody>
-          <dl className="divide-y divide-slate-100">
+          <dl className="divide-y divide-black/[0.07]">
             <Row label="Status">
               <div className="space-y-2">
                 <StatusBadge status={ticket.status} />
@@ -156,10 +156,10 @@ export default function TicketSidePanel({ ticket, permissions }) {
 
       <Card>
         <CardBody>
-          <h3 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-navy">
+          <h3 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-ink">
             SLA deadlines
             <span title="Calendar hours from ticket creation. The clock is not paused while On Hold.">
-              <Info className="size-3.5 text-slate-400" aria-label="SLA uses calendar hours" />
+              <Info className="size-3.5 text-ink/45" aria-label="SLA uses calendar hours" />
             </span>
           </h3>
           <dl className="space-y-3 text-sm">
@@ -169,8 +169,8 @@ export default function TicketSidePanel({ ticket, permissions }) {
             ].map(([label, clock, deadline]) => (
               <div key={label} className="flex items-start justify-between gap-3">
                 <div>
-                  <dt className="font-medium text-slate-700">{label}</dt>
-                  <dd className="text-xs text-slate-500">Due {formatDateTime(deadline)}</dd>
+                  <dt className="font-medium text-ink/85">{label}</dt>
+                  <dd className="text-xs text-ink/60">Due {formatDateTime(deadline)}</dd>
                 </div>
                 <SlaBadge clock={clock} createdAt={ticket.createdAt} />
               </div>
@@ -193,8 +193,8 @@ export default function TicketSidePanel({ ticket, permissions }) {
               .filter(([, value]) => value)
               .map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-3">
-                  <dt className="text-slate-500">{label}</dt>
-                  <dd className="text-right text-slate-700">{formatDateTime(value)}</dd>
+                  <dt className="text-ink/60">{label}</dt>
+                  <dd className="text-right text-ink/85">{formatDateTime(value)}</dd>
                 </div>
               ))}
           </dl>

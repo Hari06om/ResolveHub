@@ -12,8 +12,8 @@ export default function Spinner({ className, label }) {
 
 export function PageLoader({ label = 'Loading…' }) {
   return (
-    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-slate-500" role="status">
-      <Spinner className="size-7 text-primary" />
+    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-ink/60" role="status">
+      <Spinner className="size-7 text-ink" />
       <span className="text-sm">{label}</span>
     </div>
   );

@@ -67,15 +67,15 @@ export default function LoginForm() {
         <FormField label="Password" error={errors.password} required>
           <PasswordInput autoComplete="current-password" placeholder="Enter your password" value={values.password} onChange={update('password')} />
         </FormField>
-        <Button type="submit" size="lg" className="w-full" loading={submitting}>
+        <Button type="submit" size="lg" className="w-full" arrow loading={submitting}>
           {submitting ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
 
       {showDemo && (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Demo accounts</p>
-          <p className="mt-1 text-xs text-slate-500">Seeded test users for local review — one click signs you in.</p>
+        <div className="rounded-card bg-sand p-5">
+          <p className="font-serif text-xl text-ink">Demo accounts</p>
+          <p className="mt-1 text-xs text-ink/60">Seeded test users for local review — one click signs you in.</p>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {DEMO_ACCOUNTS.map((account) => (
               <button
@@ -86,7 +86,7 @@ export default function LoginForm() {
                   setValues({ email: account.email, password: account.password });
                   submit({ email: account.email, password: account.password });
                 }}
-                className="flex flex-col items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-xs font-medium text-slate-700 shadow-xs hover:border-primary hover:text-primary disabled:opacity-50"
+                className="flex flex-col items-center gap-1 rounded-panel bg-canvas px-2 py-3 text-xs font-medium text-ink/85 transition-colors hover:bg-ink hover:text-white disabled:opacity-50"
               >
                 <account.icon className="size-4" aria-hidden />
                 {account.label}

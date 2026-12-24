@@ -11,7 +11,7 @@ export default function AllTickets() {
       actionsLabel="Assigned agent"
       renderActions={(ticket) =>
         ['Resolved', 'Closed'].includes(ticket.status) ? (
-          <span className="text-sm whitespace-nowrap text-slate-500">{ticket.assignedTo?.name ?? '—'}</span>
+          <span className="text-sm whitespace-nowrap text-ink/60">{ticket.assignedTo?.name ?? '—'}</span>
         ) : (
           <AssignControl ticket={ticket} compact />
         )

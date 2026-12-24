@@ -20,29 +20,29 @@ function ProfileMenu() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-slate-100"
+        className="flex items-center gap-2 rounded-full bg-sand p-1 pr-3 hover:bg-black/[0.08]"
         aria-expanded={open}
         aria-haspopup="true"
         aria-label="Account menu"
       >
         <Avatar name={user.name} size="sm" />
         <span className="hidden text-left sm:block">
-          <span className="block max-w-[10rem] truncate text-sm font-medium text-navy">{user.name}</span>
-          <span className="block text-xs text-slate-500">{ROLE_LABELS[user.role]}</span>
+          <span className="block max-w-[10rem] truncate text-sm font-bold text-ink">{user.name}</span>
+          <span className="block text-xs leading-tight text-ink/60">{ROLE_LABELS[user.role]}</span>
         </span>
-        <ChevronDown className="hidden size-4 text-slate-400 sm:block" aria-hidden />
+        <ChevronDown className="hidden size-4 text-ink/45 sm:block" aria-hidden />
       </button>
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-56 animate-slide-up overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-pop" role="menu">
-          <div className="border-b border-slate-100 px-4 py-3">
-            <p className="truncate text-sm font-medium text-navy">{user.name}</p>
-            <p className="truncate text-xs text-slate-500">{user.email}</p>
+        <div className="absolute right-0 z-40 mt-2 w-60 animate-slide-up overflow-hidden rounded-panel bg-canvas p-1.5 shadow-pop ring-1 ring-black/5" role="menu">
+          <div className="px-3 py-2.5">
+            <p className="truncate text-sm font-bold text-ink">{user.name}</p>
+            <p className="truncate text-xs text-ink/60">{user.email}</p>
           </div>
-          <Link to="/profile" onClick={close} role="menuitem" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
-            <UserRound className="size-4 text-slate-400" /> Profile & security
+          <Link to="/profile" onClick={close} role="menuitem" className="flex items-center gap-2 rounded-full px-3 py-2 text-sm text-ink/85 hover:bg-black/5">
+            <UserRound className="size-4 text-ink/45" /> Profile & security
           </Link>
-          <button type="button" onClick={logout} role="menuitem" className="flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
-            <LogOut className="size-4 text-slate-400" /> Sign out
+          <button type="button" onClick={logout} role="menuitem" className="flex w-full items-center gap-2 rounded-full px-3 py-2 text-sm text-ink/85 hover:bg-black/5">
+            <LogOut className="size-4 text-ink/45" /> Sign out
           </button>
         </div>
       )}
@@ -65,24 +65,24 @@ export default function AppTopbar({ onOpenMenu }) {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6">
-      <button type="button" onClick={onOpenMenu} className="-ml-1 rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Open navigation">
+    <header className="sticky top-0 z-20 flex h-20 items-center gap-3 bg-canvas/85 px-4 backdrop-blur-md sm:px-8">
+      <button type="button" onClick={onOpenMenu} className="-ml-1 rounded-full p-2.5 text-ink/70 hover:bg-black/5 lg:hidden" aria-label="Open navigation">
         <Menu className="size-5" />
       </button>
-      <p className="hidden text-sm font-semibold text-navy md:block xl:min-w-40">{titleForPath(user.role, location.pathname)}</p>
+      <p className="hidden font-serif text-2xl text-ink md:block xl:min-w-44">{titleForPath(user.role, location.pathname)}</p>
       <form onSubmit={onSearch} className="ml-auto w-full max-w-md md:ml-6" role="search">
         <label htmlFor="global-search" className="sr-only">
           Search all tickets
         </label>
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink/50" aria-hidden />
           <input
             id="global-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search tickets by ID, subject…"
-            className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pr-3 pl-9 text-sm placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/15 focus:outline-none"
+            className="h-11 w-full rounded-full border-0 bg-sand pr-4 pl-10 text-sm placeholder:text-ink/50 focus:bg-canvas focus:ring-2 focus:ring-black focus:outline-none"
           />
         </div>
       </form>

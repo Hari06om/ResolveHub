@@ -1,38 +1,47 @@
-import { CircleCheck } from 'lucide-react';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import Logo from '../components/common/Logo.jsx';
 
 const POINTS = [
-  'Raise and track IT incidents in one place',
-  'Automatic workload-based assignment to agents',
-  'SLA deadlines with live breach monitoring',
-  'Clear separation of public replies and internal notes',
+  { title: 'Workload-based assignment', text: 'New incidents go to the least-busy available agent.' },
+  { title: 'Live SLA monitoring', text: 'Response and resolution deadlines with breach alerts.' },
+  { title: 'Private internal notes', text: 'Staff-only notes are filtered out on the server.' },
+  { title: 'Full activity history', text: 'Every assignment and status change is recorded.' },
 ];
 
+/** Split auth screen in the reference style: olive feature panel, cream form side. */
 export default function AuthLayout() {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="relative hidden overflow-hidden bg-navy p-12 text-white lg:flex lg:flex-col">
-        <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-primary/25 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-32 -left-16 size-80 rounded-full bg-primary/15 blur-3xl" aria-hidden />
-        <Logo light />
-        <div className="relative my-auto max-w-md">
-          <p className="text-sm font-semibold tracking-wider text-blue-300 uppercase">IT Service Desk</p>
-          <h1 className="mt-3 text-4xl leading-tight font-semibold text-white">Resolve incidents faster, with full visibility.</h1>
-          <ul className="mt-8 space-y-3">
+    <div className="grid min-h-screen bg-canvas lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <aside className="relative m-3 hidden overflow-hidden rounded-card bg-olive p-12 text-white lg:flex lg:flex-col">
+        <Link to="/" aria-label="ResolveHub home">
+          <Logo light />
+        </Link>
+        <div className="my-auto max-w-xl py-10">
+          <h1 className="text-5xl leading-[1.1] font-bold tracking-[-0.02em] text-white">
+            <span className="serif">Resolve IT issues faster,</span>
+            <br />
+            keep your team moving
+          </h1>
+          <p className="mt-5 max-w-md text-lg text-white/70">One place to raise, assign, track and close every incident — with clear ownership and deadlines.</p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-slate-300">
-                <CircleCheck className="mt-0.5 size-5 shrink-0 text-blue-400" aria-hidden />
-                {point}
+              <li key={point.title} className="flex flex-col gap-4 rounded-card bg-mint p-6 text-olive">
+                <span className="h-[5px] w-full rounded-full bg-sage" aria-hidden />
+                <span>
+                  <span className="block text-lg leading-snug font-bold tracking-[-0.02em]">{point.title}</span>
+                  <span className="mt-1 block text-sm text-olive/80">{point.text}</span>
+                </span>
               </li>
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-slate-400">ResolveHub · Smart IT Service Desk & Incident Management</p>
+        <p className="text-xs text-white/50">ResolveHub · Smart IT Service Desk & Incident Management</p>
       </aside>
-      <main className="flex items-center justify-center bg-white px-4 py-12 sm:px-8">
+      <main className="surface-cream flex items-center justify-center px-4 py-12 sm:px-10">
         <div className="w-full max-w-md">
-          <Logo className="mb-10 lg:hidden" />
+          <Link to="/" className="mb-10 inline-block lg:hidden" aria-label="ResolveHub home">
+            <Logo />
+          </Link>
           <Outlet />
         </div>
       </main>

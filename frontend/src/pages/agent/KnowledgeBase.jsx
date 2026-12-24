@@ -85,26 +85,26 @@ function SlaTable() {
   const sla = data?.settings?.sla;
   return (
     <Card className="overflow-hidden">
-      <div className="border-b border-slate-100 px-5 py-4">
-        <h2 className="text-base font-semibold text-navy">Current SLA targets</h2>
-        <p className="mt-0.5 text-sm text-slate-500">Calendar hours from ticket creation, set by administrators.</p>
+      <div className="border-b border-black/[0.07] px-5 py-4">
+        <h2 className="text-base font-semibold text-ink">Current SLA targets</h2>
+        <p className="mt-0.5 text-sm text-ink/60">Calendar hours from ticket creation, set by administrators.</p>
       </div>
       <table className="min-w-full text-sm">
-        <thead className="bg-slate-50 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
+        <thead className="bg-black/[0.03] text-left text-xs font-medium text-ink/55">
           <tr>
             <th className="px-5 py-2">Priority</th>
             <th className="px-5 py-2">First response</th>
             <th className="px-5 py-2">Resolution</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-black/[0.07]">
           {PRIORITIES.map((p) => (
             <tr key={p}>
               <td className="px-5 py-2.5">
                 <PriorityBadge priority={p} />
               </td>
-              <td className="px-5 py-2.5 text-slate-700 tabular-nums">{sla ? formatHours(sla[p].responseHours) : '—'}</td>
-              <td className="px-5 py-2.5 text-slate-700 tabular-nums">{sla ? formatHours(sla[p].resolutionHours) : '—'}</td>
+              <td className="px-5 py-2.5 text-ink/85 tabular-nums">{sla ? formatHours(sla[p].responseHours) : '—'}</td>
+              <td className="px-5 py-2.5 text-ink/85 tabular-nums">{sla ? formatHours(sla[p].resolutionHours) : '—'}</td>
             </tr>
           ))}
         </tbody>
@@ -141,17 +141,17 @@ export default function KnowledgeBase() {
                   <button
                     type="button"
                     onClick={() => setOpenId(open && !query ? null : article.id)}
-                    className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50"
+                    className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left hover:bg-black/[0.03]"
                     aria-expanded={open}
                   >
                     <span>
-                      <span className="text-xs font-semibold tracking-wide text-primary uppercase">{article.category}</span>
-                      <span className="mt-0.5 block font-medium text-navy">{article.title}</span>
+                      <span className="font-serif text-lg text-olive">{article.category}</span>
+                      <span className="mt-0.5 block font-medium text-ink">{article.title}</span>
                     </span>
-                    <ChevronDown className={clsx('mt-1 size-5 shrink-0 text-slate-400 transition-transform', open && 'rotate-180')} aria-hidden />
+                    <ChevronDown className={clsx('mt-1 size-5 shrink-0 text-ink/45 transition-transform', open && 'rotate-180')} aria-hidden />
                   </button>
                   {open && (
-                    <ol className="list-decimal space-y-2 border-t border-slate-100 px-5 py-4 pl-10 text-sm text-slate-600">
+                    <ol className="list-decimal space-y-2 border-t border-black/[0.07] px-5 py-4 pl-10 text-sm text-ink/70">
                       {article.steps.map((step) => (
                         <li key={step}>{step}</li>
                       ))}

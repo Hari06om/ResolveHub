@@ -21,9 +21,9 @@ import { getErrorMessage } from '../../utils/errors.js';
 import { formatDate } from '../../utils/format.js';
 
 const ROLE_STYLE = {
-  admin: 'bg-navy text-white',
-  agent: 'bg-primary-soft text-primary',
-  employee: 'bg-slate-100 text-slate-700',
+  admin: 'bg-ink text-white',
+  agent: 'bg-olive text-white',
+  employee: 'bg-canvas text-ink ring-1 ring-black/10',
 };
 
 export default function UsersPage() {
@@ -65,7 +65,7 @@ export default function UsersPage() {
         }
       />
       <Card className="overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row">
+        <div className="flex flex-col gap-3 border-b border-black/[0.07] p-4 sm:flex-row">
           <Input
             type="search"
             icon={Search}
@@ -116,8 +116,8 @@ export default function UsersPage() {
           <EmptyState icon={Users} title="No users match" description="Try a different search or filter." />
         ) : (
           <div className="scrollbar-thin overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-100 text-sm">
-              <thead className="bg-slate-50/70 text-left text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+            <table className="min-w-full divide-y divide-black/[0.07] text-sm">
+              <thead className="bg-black/[0.03] text-left text-xs font-medium text-ink/55">
                 <tr>
                   <th className="px-5 py-2.5">User</th>
                   <th className="px-4 py-2.5">Role</th>
@@ -129,7 +129,7 @@ export default function UsersPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-black/[0.07]">
                 {users.map((u) => {
                   const isMe = u._id === me._id;
                   return (
@@ -138,25 +138,25 @@ export default function UsersPage() {
                         <span className="flex items-center gap-3">
                           <Avatar name={u.name} size="sm" />
                           <span className="min-w-0">
-                            <span className="block font-medium text-navy">
-                              {u.name} {isMe && <span className="text-xs font-normal text-slate-400">(you)</span>}
+                            <span className="block font-medium text-ink">
+                              {u.name} {isMe && <span className="text-xs font-normal text-ink/45">(you)</span>}
                             </span>
-                            <span className="block text-xs text-slate-500">{u.email}</span>
+                            <span className="block text-xs text-ink/60">{u.email}</span>
                           </span>
                         </span>
                       </td>
                       <td className="px-4 py-3">
                         <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${ROLE_STYLE[u.role]}`}>{ROLE_LABELS[u.role]}</span>
                       </td>
-                      <td className="px-4 py-3 text-slate-600">{u.department || '—'}</td>
+                      <td className="px-4 py-3 text-ink/70">{u.department || '—'}</td>
                       <td className="px-4 py-3">
                         {u.isActive ? (
                           <span className="text-xs font-medium text-success">Active</span>
                         ) : (
-                          <span className="text-xs font-medium text-slate-500">Deactivated</span>
+                          <span className="text-xs font-medium text-ink/60">Deactivated</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-slate-600">{formatDate(u.createdAt)}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-ink/70">{formatDate(u.createdAt)}</td>
                       <td className="px-5 py-3">
                         <div className="flex justify-end gap-2">
                           <Button size="xs" variant="secondary" icon={Pencil} onClick={() => setEditing(u)}>
