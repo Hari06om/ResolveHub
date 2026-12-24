@@ -5,15 +5,19 @@
  */
 import crypto from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { connectDB } from '../src/config/db.js';
-import { env } from '../src/config/env.js';
-import { createApp } from '../src/app.js';
-import { DEMO_ACCOUNTS, seedDatabase } from './seedData.js';
 
 if (!process.env.JWT_SECRET) {
   process.env.JWT_SECRET = crypto.randomBytes(48).toString('hex');
   console.log('JWT_SECRET not set: generated a temporary secret for this session.');
 }
+// Demo convenience: reviewers switch accounts often. Production default stays at 20.
+process.env.AUTH_RATE_LIMIT ??= '200';
+
+// Imported after the environment is prepared (the rate limiter reads it at load).
+const { connectDB } = await import('../src/config/db.js');
+const { env } = await import('../src/config/env.js');
+const { createApp } = await import('../src/app.js');
+const { DEMO_ACCOUNTS, seedDatabase } = await import('./seedData.js');
 
 const mongo = await MongoMemoryServer.create();
 await connectDB(mongo.getUri('resolvehub'));

@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       // In development the API is proxied so the browser talks to one origin.
       proxy: {
-        '/api': { target: env.VITE_PROXY_TARGET || 'http://localhost:5000', changeOrigin: true },
+        '/api': { target: env.VITE_PROXY_TARGET || 'http://localhost:5050', changeOrigin: true },
       },
     },
     build: {
